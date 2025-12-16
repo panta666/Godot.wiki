@@ -22,8 +22,3 @@
 - High-Level Overview
 - Modularized Code (what are major folders/files)
   - Languages contributing
-
-Example potential:
-Would README.md keys expanded explored library architecture listing +wikilogs might-tight. Fancying Markdown better tightening concepts/>";
-
-     Above implements fancy finishes Highlyvaluation
