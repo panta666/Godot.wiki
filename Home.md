@@ -1,24 +1,21 @@
-# Godot Repository Wiki Structure
+# Welcome to the Godot Project Wiki
 
-## 1. Home
-- Short introduction to the project
-  - Purpose of the project
-  - Key features
-  - Link to the repo
+This wiki provides comprehensive documentation for our Godot game project. Here you will find information about game mechanics, level design, development workflows, and more.
 
-## 2. Getting Started
-- System Requirements
-- Installation & Setup
-- Compiling the Project
-- Running and Deploying
+## Quick Links
 
-## 3. Features Overview
-- Core Features
-  - Overview of major systems/modules of the project
-- Advanced Functionality
-  - Secondary/new modules to the solution
+- [[Installation and Setup]] - Get started with the project.
+- [[Game Mechanics]] - Learn about player controls and systems.
+- [[World and Levels]] - Explore the hubworld and dreamworld concepts.
+- [[Development and Export]] - Information on builds and GitHub Actions.
+- [[Contributors]] - The team behind the project.
 
-## 4. Project Modules and Architecture
-- High-Level Overview
-- Modularized Code (what are major folders/files)
-  - Languages contributing
+## Project Overview
+
+Our game features a unique concept: a **Hubworld** with HSD design where you unlock individual rooms. When the player falls asleep in these rooms, they enter a **Dreamworld**, which is a 2D side-scroller/platformer (similar to Dead Cells).
+
+### Core Features
+- Dual-world gameplay (Realworld vs. Dreamworld).
+- Quest system to guide progress.
+- RPG elements with player upgrades (Dash, Double Jump, etc.).
+- Automated build system via GitHub Actions.
