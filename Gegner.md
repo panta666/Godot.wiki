@@ -17,7 +17,7 @@ Der `Generic_Enemy` ist die Basisvorlage. Er verwendet die Klasse `Enemy`, die i
 - **`HitBox`**: Fügt dem Spieler bei Nahkampfangriffen Schaden zu (Layer 12, Mask 13).
 - **`Vision RayCasts`**: `Vision_Front` und `Vision_Back` zur Erkennung des Spielers in Reichweite.
 - **`RayCasts für Navigation`**: `RaycastDownRight` und `RayCastRight`, um zu verhindern, dass der Gegner von Kanten stürzt oder gegen Wände läuft.
-- **`Tracking_Box`**: Eine `Area2D`, die Spieler in einem größeren Radius erkennt, um die Verfolgung auszulösen.
+- **`Tracking_Box`**: Eine `Area2D`, die Spieler in einem größeren Radius erkennt, um über die direkte Erkennung hinaus zu gewärleisten, dass der Spieler noch vom Gegner erkannt wird, auch wenn er aus dem direkten Sichtfeld (Vision Raycasts) verschwunden ist. Wenn der Spieler springt oder auf einer Platform über oder unter dem Gegner ist, so greift der Gegner nicht an und hat keine aktive Verfolgung mehr
 
 #### Bewegung & Navigation:
 Der Gegner patrouilliert standardmäßig und nutzt Raycasts, um auf Plattformen zu bleiben.
@@ -53,7 +53,60 @@ func _handle_player_logic() -> void:
 			is_walking = false
 			_start_attack()
 ```
+### Angriffslogik:
+Wenn der Spieler sich in einer bestimmten Angriffsdistanz befindet und im direkten Sichtfeld ist, so wird ein Angriff initiiert. 
+```gdscript
+func _start_attack() -> void:
+	if not attack_allowed or is_attacking or not player:
+		return
+		
+	if attacks.is_empty() and range_attacks.is_empty():
+		return
 
+	attack_allowed = false
+	sound_player.play_sound(Enemysound.soundtype.ATTACK)
+
+	var distance := player.global_position.distance_to(global_position)
+
+	if attacks.is_empty():
+		_range_attack(_random_range_attack())
+	elif range_attacks.is_empty():
+		_attack(_random_melee_attack())
+	if not attacks.is_empty() and not range_attacks.is_empty():
+		if distance > ATTACK_RANGE_FAR:
+			_range_attack(_random_range_attack())
+		else:
+			_attack(_random_melee_attack())
+```
+Es werden nun mehrere Variablen abgefragt, um zu prüfen, ob ein Angriff erlaubt ist. Danach wird gesetzt, dass kein Angriff mehr möglich ist, bis zum Ende dieses Angriffs, um Überlagerungen zu vermeiden. Hierauf werden zwei Arrays mit den Nahkampfangriffen und den Fernkampfangriffen abgefragt. Wenn eines keine Elemente hat, wird zufällig einer aus dem Array gewählt, der Angriffe hat. Wenn beide Arrays leer sind, wird kein Angriff durchgeführt. Sind beide gefüllt, wird die Nähe des Spielers geprüft. Ab einer bestimmten Entfernung werden Nahkampfangriffe gewählt, bei einer größeren Fernkampfangriffe. Die Angriffe in den Arrays, wenn mehr als eine brohanden, werden immer zufällig gewählt.
+
+### Modularität der Angriffe
+Bevor erläutert wird, wie genau die Angriffe ablaufen, sollte zunächst die Struktur der Angriffe verteift werden. Nachdem ein Angriff aus einem Array gewählt wurde, wird dieser ausgeführt. Die Angriffe selber sind dabei Ressourcen. Sie werden permanent im Godot-Projekt gespeichert und können geladen werden. Sie sind sehr modular aufgebaut. Zur Verdeutlichung schauen wir uns einen Nahkampfangriff an. Die Ressource heißt Attack. 
+```gdscript
+extends Resource
+class_name Attack
+
+enum movement_type {
+	DASH,
+	NONE,
+	WALK
+}
+
+@export var damage: int
+@export var pre_attack_duration: float
+@export var post_attack_duration: float
+@export var animation_name: String
+@export var pre_animation_name: String
+@export var post_animation_name: String
+@export var movement: movement_type
+@export var hitbox_offset: Vector2
+@export var hitbox_size: Vector2
+
+```
+Die Ressource hat mehrere Attribute, deren Werte modular auf eine spezifische Attacke angepasst werden können. Ein Angriff benötigt eine pre-attack, vergleichbar mit dem Ausholen bei einem Faustschlag. Hierfür muss der Animationsname in das jeweilige Attribut gesetzt werden (pre_attack_animation_name). Zusätzlich muss die Länge der jeweiligen Schritte angegeben werden. Das ist die Grundstruktur einer Attacke: pre_attack (ausholen) --> attack (schlagen) --> post_attack (Faust wieder zum Körper ziehen). Jede dieser Schritte hat eine Animation und eine Länge. Außerdem wird die Hitbox-Position relativ zum Gegner, um dem Spieler an der richtigen Stelle, gemäß der Animation, Schaden zuzufügen, gesetzt. Dies sind die Variablen `hitbox_offset` und `hitbox_size`. Außerdem gibt es einen Angrifftypen, der durch ein enum-Datentyp repräsentiert wird. Dieser bestimmt die Bewegung eines Gegners während des Angriffs (Dash, Walk, None).
+
+### Ausführung des Angriffs
+Hier wird die eben erläuterte Struktur ausgeführt. Pre_Attack, Attack und Post_Attack Animationen werden mit jeweiliger Länge nacheinander abgespielt
 ---
 
 ### Spezifische Gegnertypen
