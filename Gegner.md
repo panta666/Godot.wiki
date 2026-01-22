@@ -10,6 +10,16 @@ In unserem Projekt basieren alle Gegner auf einer Basis namens **Generic Enemy**
 
 Der `Generic_Enemy` ist die Basisvorlage. Er verwendet die Klasse `Enemy`, die in `scripts/generic_enemy.gd` definiert ist.
 
+#### Konfigurationsvariablen
+- **`attacks: Array[Attack]`**: Array der Nahkampfangriffe des Gegner
+- **`range_attacks: Array[Range_Attack]`**: Array der Fernangriffe des Gegners
+- **`health_bar_position: Vector2`**: Position der Lebensanzeige relativ zum Gegner
+- **`SPEED`**: Normale Laufgeschwindigkeit
+- **`DASH_SPEED`**: Dash-Geschwindigkeit
+- **`STUN_TIME`**: Zeit die der Gegner handlungsunfähig nach einem Treffer des Spielers ist
+- **`ATTACK_RANGE_FAR`**: Ab welcher Distanz der Gegner Fernangriffe startet
+- **`ATTACK_RANGE_NEAR`**: Ab welcher Distanz der Gegner Nahkampfangriffe startet
+
 #### Schlüsselkomponenten:
 - **`CharacterBody2D`**: Verarbeitet physische Bewegung und Kollisionen.
 - **`Health`**: Ein Komponenten-Node, der die HP des Gegners verwaltet.
