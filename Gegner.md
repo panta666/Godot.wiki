@@ -106,7 +106,43 @@ enum movement_type {
 Die Ressource hat mehrere Attribute, deren Werte modular auf eine spezifische Attacke angepasst werden können. Ein Angriff benötigt eine pre-attack, vergleichbar mit dem Ausholen bei einem Faustschlag. Hierfür muss der Animationsname in das jeweilige Attribut gesetzt werden (pre_attack_animation_name). Zusätzlich muss die Länge der jeweiligen Schritte angegeben werden. Das ist die Grundstruktur einer Attacke: pre_attack (ausholen) --> attack (schlagen) --> post_attack (Faust wieder zum Körper ziehen). Jede dieser Schritte hat eine Animation und eine Länge. Außerdem wird die Hitbox-Position relativ zum Gegner, um dem Spieler an der richtigen Stelle, gemäß der Animation, Schaden zuzufügen, gesetzt. Dies sind die Variablen `hitbox_offset` und `hitbox_size`. Außerdem gibt es einen Angrifftypen, der durch ein enum-Datentyp repräsentiert wird. Dieser bestimmt die Bewegung eines Gegners während des Angriffs (Dash, Walk, None).
 
 ### Ausführung des Angriffs
-Hier wird die eben erläuterte Struktur ausgeführt. Pre_Attack, Attack und Post_Attack Animationen werden mit jeweiliger Länge nacheinander abgespielt
+
+Hier wird die eben erläuterte Struktur ausgeführt. Pre_Attack, Attack und Post_Attack Animationen werden mit jeweiliger Länge nacheinander abgespielt, dabei wird die Bewegung durchgeführt, die Hitboxgröße und Position gesetzt und die Hitbox während der `Attack`-Phase aktiviert. Außerdem gibt es einen Attack-Token. Dieser sorgt dafür, dass der Angriff zurückgesetzt wird, wenn der Gegner durch den Angriff des Spielers (stun) unterbrochen wurde. Zuletzt wird der Attack Cooldown Timer gestartet, um zu schnell aufeinanderfolgende Angriffe zu verhindern.
+```gdscript
+func _attack(attack: Attack) -> void:
+	is_attacking = true
+	is_walking = false
+	
+	var token := attack_token
+	
+	_prepare_hitbox(attack)
+	_play_animation_scaled(attack.pre_animation_name, attack.pre_attack_duration)
+	await get_tree().create_timer(attack.pre_attack_duration).timeout
+	if token != attack_token:
+		_end_attack()
+		return
+
+	_execute_attack_movement(attack)
+	_play_animation_scaled(attack.animation_name, _get_attack_duration(attack))
+	_enable_hitbox()
+	await get_tree().create_timer(_get_attack_duration(attack)).timeout
+	if token != attack_token:
+		_end_attack()
+		return
+
+	_disable_hitbox()
+	is_walking = false
+	_play_animation_scaled(attack.post_animation_name, attack.post_attack_duration)
+	await get_tree().create_timer(attack.post_attack_duration).timeout
+	if token != attack_token:
+		_end_attack()
+		return
+
+	_end_attack()
+	attack_allowed = false
+	attack_cooldown.start()
+```
+Der einzige Unterschied zum Fernkampfangriff besteht darin, dass es keine Animation für den Angriff an sich gibt. Es wird nur ein Projektil initialisiert.
 ---
 
 ### Spezifische Gegnertypen
