@@ -143,6 +143,7 @@ func _attack(attack: Attack) -> void:
 	attack_cooldown.start()
 ```
 Der einzige Unterschied zum Fernkampfangriff besteht darin, dass es keine Animation für den Angriff an sich gibt. Es wird nur ein Projektil initialisiert.
+
 ---
 
 ### Spezifische Gegnertypen
