@@ -125,7 +125,7 @@ func _handle_player_logic() -> void:
 			sprite.play("walk")
 			sound_player.play_sound(Enemysound.soundtype.WALK)
 ```
-### Angriffslogik:
+#### Angriffslogik:
 Wenn der Spieler sich in einer bestimmten Angriffsdistanz befindet und im direkten Sichtfeld ist, so wird ein Angriff initiiert. 
 ```gdscript
 func _start_attack() -> void:
@@ -237,6 +237,13 @@ func _stun() -> void:
 	is_stunned = false
 ```
 ---
+
+### Gegner-bezogene Szenen
+
+#### Healthbar
+
+
+#### Projektil
 
 ### Spezifische Gegnertypen
 
