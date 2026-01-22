@@ -30,7 +30,7 @@ Der `Generic_Enemy` ist die Basisvorlage. Er verwendet die Klasse `Enemy`, die i
 - **`Tracking_Box`**: Eine `Area2D`, die Spieler in einem größeren Radius erkennt, um über die direkte Erkennung hinaus zu gewärleisten, dass der Spieler noch vom Gegner erkannt wird, auch wenn er aus dem direkten Sichtfeld (Vision Raycasts) verschwunden ist. Wenn der Spieler springt oder auf einer Platform über oder unter dem Gegner ist, so greift der Gegner nicht an und hat keine aktive Verfolgung mehr
 
 #### Bewegung & Navigation:
-Der Gegner patrouilliert standardmäßig und nutzt Raycasts, um auf Plattformen zu bleiben.
+Der Gegner patrouilliert standardmäßig und nutzt Raycasts, um auf Plattformen zu bleiben. Es wird beim Erkennen einer Wand oder einer Kante die ganze Szene, nicht nur der Sprite, gedreht. Dadurch werden alle Komponenten inklusive Sprite gespiegelt.
 ```gdscript
 func _handle_navigation() -> void:
 	if not ray_down.is_colliding() or ray_forward.is_colliding():
@@ -42,26 +42,50 @@ func _flip_direction() -> void:
 ```
 
 #### Spielererkennung & Verfolgung:
-Die Erkennung erfolgt über Vision-Raycasts und eine flächenbasierte Tracking-Box.
+Die Erkennung des Spielers erfolgt über Vision-Raycasts und eine flächenbasierte Tracking-Box. 
 ```gdscript
 func _detect_player() -> bool:
-	if vision_front.is_colliding():
-		var collider = vision_front.get_collider()
-		if collider and collider.is_in_group("player"):
-			player = collider
-			return true
-	# ... prüft auch vision_back und tracking_box
+	var collider := _get_visible_player()
+	if collider:
+		player = collider
+		return true
 	return false
 
+func _get_visible_player() -> CharacterBody2D:
+	for ray in [vision_front, vision_back]:
+		if ray.is_colliding():
+			var collider = ray.get_collider()
+			
+			if collider == null:
+				continue
+				
+			if collider.is_in_group("player"):
+				return collider
+	return null
+
+func _is_player_in_tracking_box() -> bool:
+	return player and player in tracking_box.get_overlapping_bodies()
+```
+Wird der Spieler direkt durch die `Vision-Raycasts` erkannt (in direkter Sichtlinie), richtet sich der Gegner zum Spieler aus (track_player) und versucht einen Angriff zu starten. Wird der Spieler nicht (mehr) direkt erkannt, wird dieser in der `Tracking-Box` gesucht. Wird er gefunden, so bleibt das Tracking des Spielers erhalten und die Variable gesetzt, aber es wird kein Angriff mehr ausgeführt und sich auch nicht mehr auf den Spieler zu bewegt. Dies wird getan, damit der Gegner den Spieler nicht sofort "vergisst", wenn er kurz aus der Sichtlinie oder nur leicht aus dem direkten Sichtbereich des Gegners verschwunden ist. Der Gegner bleibt in solchen Situationen also alarmiert, greift aber nicht mehr direkt an. Wenn sich der Spieler auch außerhalb der `Tracking-Box` befindet, dann geht der Gegner wieder ins Patrouillieren über.
+```gdscript
 func _handle_player_logic() -> void:
 	if _detect_player():
 		is_walking = true
 		sprite.play("walk")
-		# Bestimmen, ob der Spieler in Reichweite für einen Angriff ist
-		var dist = global_position.distance_to(player.global_position)
-		if dist < ATTACK_RANGE:
-			is_walking = false
-			_start_attack()
+		_start_attack()
+		if not is_dashing:
+			_track_player()
+	else:
+		if _is_player_in_tracking_box():
+			if not is_dashing:
+				is_walking = false
+				sprite.play("idle")
+				sound_player.stop_move_sound()
+		else:
+			player = null
+			is_walking = true
+			sprite.play("walk")
+			sound_player.play_sound(Enemysound.soundtype.WALK)
 ```
 ### Angriffslogik:
 Wenn der Spieler sich in einer bestimmten Angriffsdistanz befindet und im direkten Sichtfeld ist, so wird ein Angriff initiiert. 
