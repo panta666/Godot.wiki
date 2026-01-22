@@ -29,6 +29,12 @@ Der `Generic_Enemy` ist die Basisvorlage. Er verwendet die Klasse `Enemy`, die i
 - **`RayCasts für Navigation`**: `RaycastDownRight` und `RayCastRight`, um zu verhindern, dass der Gegner von Kanten stürzt oder gegen Wände läuft.
 - **`Tracking_Box`**: Eine `Area2D`, die Spieler in einem größeren Radius erkennt, um über die direkte Erkennung hinaus zu gewärleisten, dass der Spieler noch vom Gegner erkannt wird, auch wenn er aus dem direkten Sichtfeld (Vision Raycasts) verschwunden ist. Wenn der Spieler springt oder auf einer Platform über oder unter dem Gegner ist, so greift der Gegner nicht an und hat keine aktive Verfolgung mehr
 
+#### Kern-Zustandsfunktionen:
+- `_physics_process(delta)`: Verwaltet Gravitation und Bewegung.
+- `_on_hurt_box_received_damage(damage, pos)`: Berechnet Knockback-Richtung und löst die `flash`-Animation aus.
+- `_start_attack()`: Wählt zufällig einen Angriff aus den Arrays `attacks` oder `range_attacks` aus.
+- `_on_health_depleted()`: Bereinigt den Gegner und erzeugt Effekte.
+
 #### Bewegung & Navigation:
 Der Gegner patrouilliert standardmäßig und nutzt Raycasts, um auf Plattformen zu bleiben. Es wird beim Erkennen einer Wand oder einer Kante die ganze Szene, nicht nur der Sprite, gedreht. Dadurch werden alle Komponenten inklusive Sprite gespiegelt.
 ```gdscript
@@ -39,6 +45,38 @@ func _handle_navigation() -> void:
 func _flip_direction() -> void:
 	direction *= -1
 	transform.x = Vector2(direction * abs(scale.x), 0)
+```
+Hier ist die grundsätzlichste Bewegung. Befindet sich der Gegner nicht auf dem Boden, wird die Graviation angewendet. Ist er auf dem Boden, wird die Ausrichtung ggf. korrigiert, aufgrund von Spielerbewegung oder Hindernissen. Am Ende wird die Bewegung nach vorne (positive x-Richtung relativ zum Gegner) gesetzt
+```gdscript
+func _apply_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+func _process_movement() -> void:
+	if not is_on_floor() or is_stunned:
+		return
+
+	if not is_attacking:
+		_handle_navigation()
+		_handle_player_logic()
+
+	velocity.x = _get_horizontal_speed()
+```
+Das Dashing funktioniert im wesentlichen mit einer Variable: `is_dashing`. Diese ist vom Typ bool. Beim Anfang eines Dash wird sie auf True gesetzt. Solange sie True ist, kann kein neuer Dash begonnen werden. Viele andere Funktionen, wie das Player-Tracking und Angreifen sind dann auch ausgesetzt. Eine Komponente namens `Dash-Timer` startet. Ist dieser beendet, wird `is_dashing` wieder auf False gesetzt. 
+```gdscript
+func _start_dash() -> void:
+	if is_dashing:
+		return
+	is_dashing = true
+	dashing_timer.start()
+```
+Eine Dash-Geschwindigkeit `DASH_SPEED` wird während is_dashing True ist genutzt, statt der normalen Geschwindigkeit.
+
+```gdscript
+func _get_horizontal_speed() -> float:
+	if not is_walking:
+		return 0.0
+	return direction * (DASH_SPEED if is_dashing else SPEED)
 ```
 
 #### Spielererkennung & Verfolgung:
@@ -178,6 +216,8 @@ func _attack(attack: Attack) -> void:
 ```
 Der einzige Unterschied zum Fernkampfangriff besteht darin, dass es keine Animation für den Angriff an sich gibt. Es wird nur ein Projektil initialisiert.
 
+### Schadenssystem
+
 ---
 
 ### Spezifische Gegnertypen
@@ -211,18 +251,4 @@ Der Boss ist eine größere Version des generischen Gegners mit Mehrphasen-Logik
 
 ---
 
-### Wichtige Variablen & Konstanten
 
-| Variable | Typ | Beschreibung |
-| :--- | :--- | :--- |
-| `SPEED` | `const` | Patrouillen-Geschwindigkeit (Standard: 50.0). |
-| `DASH_SPEED` | `const` | Verfolgungs-/Angriffsgeschwindigkeit (Standard: 300.0). |
-| `ATTACK_RANGE` | `const` | Allgemeine Reichweite zur Einleitung der Angriffslogik (260.0). |
-| `is_stunned` | `bool` | Verhindert Bewegung/Angriffe bei Schadenserhalt. |
-| `attack_allowed` | `bool` | Gesteuert durch den `Attack_Cooldown`-Timer (2.0s). |
-
-#### Kern-Zustandsfunktionen:
-- `_physics_process(delta)`: Verwaltet Gravitation und Bewegung.
-- `_on_hurt_box_received_damage(damage, pos)`: Berechnet Knockback-Richtung und löst die `flash`-Animation aus.
-- `_start_attack()`: Wählt zufällig einen Angriff aus den Arrays `attacks` oder `range_attacks` aus.
-- `_on_health_depleted()`: Bereinigt den Gegner und erzeugt Effekte.
