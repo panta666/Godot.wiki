@@ -217,7 +217,25 @@ func _attack(attack: Attack) -> void:
 Der einzige Unterschied zum Fernkampfangriff besteht darin, dass es keine Animation für den Angriff an sich gibt. Es wird nur ein Projektil initialisiert.
 
 ### Schadenssystem
-
+Wird ein Schaden an der HurtBox festgestellt, so wird der Schaden von den Lebenspunkten des Gegners abgezogen. Außerdem erfährt der Gegner einen Knockback, der ihn zurückwirft und er wird kurz rot aufleuchten, um dies dem Spieler visuell darzustellen.
+```gdscript
+func _on_hurt_box_received_damage(damage: int, attacker_pos: Vector2) -> void:
+	flash_anim.play("flash")
+	_apply_knockback(attacker_pos)
+	healthbar.update()
+	damaged.emit(damage)
+	GlobalScript.enemy_damaged.emit(damage)
+	_stun()
+```
+Außerdem gibt es ein Stun-System. Dieses soll den Gegner kurz aufhalten, wenn er vom Spieler Schaden erfährt. Ähnlich wie beim Dashen gibt es eine Variable `is_stunned`, die, wenn True, bestimmte Verhalten des Gegners stoppt. Es gibt eine `STUN_TIME`, die betimmt wie lange der Gegner handlungsunfähig ist. Außerdem wird ein Token beim Stun inkrementiert, der sicherstellen soll, dass ein Angriff zurückgesetzt wird.
+```gdscript
+func _stun() -> void:
+	is_stunned = true
+	attack_token += 1
+	_play_animation_scaled("stun", STUN_TIME)
+	await get_tree().create_timer(STUN_TIME).timeout
+	is_stunned = false
+```
 ---
 
 ### Spezifische Gegnertypen
