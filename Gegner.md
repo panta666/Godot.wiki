@@ -241,6 +241,8 @@ func _stun() -> void:
 ### Gegner-bezogene Szenen
 
 #### Healthbar
+Die Lebensanzeige der Gegner wird durch die Szene `enemy_health_bar.tscn implementiert`. Diese befindet sich unter `res://src/features/enemies`.
+Durch eine TexturedProgressbar wird der Wert der Lebenspunkte des Gegners repräsentiert. Der Gegner wird als ganzes gespiegelt, wenn er sichd reht, weswegen sich die Lebensanzeige auch spiegeln würde. Um dies zu verhindern, ist sie als seperate Szene implementiert. Dadurch entsteht auch mehr Modularität, sodass man eigene Lebensanzeigen einfügen kann.
 
 
 #### Projektil
