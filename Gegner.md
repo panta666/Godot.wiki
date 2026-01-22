@@ -242,8 +242,25 @@ func _stun() -> void:
 
 #### Healthbar
 Die Lebensanzeige der Gegner wird durch die Szene `enemy_health_bar.tscn implementiert`. Diese befindet sich unter `res://src/features/enemies`.
-Durch eine TexturedProgressbar wird der Wert der Lebenspunkte des Gegners repräsentiert. Der Gegner wird als ganzes gespiegelt, wenn er sichd reht, weswegen sich die Lebensanzeige auch spiegeln würde. Um dies zu verhindern, ist sie als seperate Szene implementiert. Dadurch entsteht auch mehr Modularität, sodass man eigene Lebensanzeigen einfügen kann.
-
+Durch eine TexturedProgressbar wird der Wert der Lebenspunkte des Gegners repräsentiert. Der Gegner wird als ganzes gespiegelt, wenn er sichd reht, weswegen sich die Lebensanzeige auch spiegeln würde. Um dies zu verhindern, ist sie als seperate Szene implementiert. Dadurch entsteht auch mehr Modularität, sodass man eigene Lebensanzeigen einfügen kann. Der Geger initialisiert die Healthbar und übergibt die eigene Instanz als Referenz für dieselbige. 
+```gdscript
+func _spawn_healthbar() -> void:
+	healthbar = healthbar_scene.instantiate()
+	get_tree().root.add_child(healthbar)
+	healthbar.setup(self)
+```
+Außerdem wird bei Schadenseinwirkung der Wert der Lebensanzeige verändert. 
+```gdscript
+func update():
+	if health != null:
+		health_bar.value = health.get_health() * 100 / health.get_max_health()
+```
+Die Lebensanzeige folgt mithilfe der Gegner-Referenz der Position des Gegners.
+```gdscript
+func _process(_delta: float) -> void:
+	if enemy != null:
+		global_position = enemy.global_position + enemy.health_bar_position
+```
 
 #### Projektil
 
@@ -254,27 +271,25 @@ Alle spezifischen Gegner erben von `Generic_Enemy.tscn`, überschreiben jedoch i
 #### 1. Der Käfer (Bug - Nahkampfspezialist)
 Der Käfer ist ein bodengebundener Gegner, der sich auf Nahkampfhiebe konzentriert.
 - **Wichtige Variablen**: Hohe Geschwindigkeit, um Lücken zu schließen.
-- **Angriffe**: Verwendet typischerweise `Attack`-Ressourcen.
-- **Bewegung**: Standard-Patrouille und Verfolgung.
+- **Angriffe**: Verwendet typischerweise `Attack`-Ressourcen. Nutzt also ausschließlich Nahkampfangriffe
+- **Bewegung**: Standard-Patrouille und Verfolgung. Dash beim Angriff
 
 #### 2. Die Ente (Duck - Fernkampfspezialist)
 Die Ente hält Abstand und feuert Projektile ab.
 - **Wichtige Variablen**: Höhere `ATTACK_RANGE_FAR` (166.0), um Distanz zu wahren.
 - **Angriffe**: Verwendet `Range_Attack`-Ressourcen, um Projektile zu erzeugen.
 - **Angriffslogik**: Instanziiert eine Projektil-Szene und setzt deren Richtung.
-```gdscript
-func _spawn_projectile(attack: Range_Attack) -> void:
-	var proj = projectile_scene.instantiate()
-	get_parent().add_child(proj)
-	proj.global_position = global_position
-	# Logik zum Zielen auf den Spieler oder Nutzung der aktuellen Richtung
-	proj.set_direction(direction) 
-```
 
-#### 3. Der Boss
-Der Boss ist eine größere Version des generischen Gegners mit Mehrphasen-Logik.
-- **Besondere Merkmale**: Verwendet spezialisierte Gesundheitsbalken und hohe Schadenswerte.
-- **Persistenz**: Der Tod des Bosses löst oft `SaveManager.save_coins_for_level()` aus.
+#### 3. Der OOP-Boss
+Der Boss ist eine größere Version des generischen Gegners mit Mehrphasen-Logik. Er hat ein eigenes Skript, welches von `generic_enemy.gd` erbt.
+Besondere Merkmale:
+- **`Angriffe`**: Der Boss fügt einen höheren Schaden zu. Angriffe können aufgrund der Größe den Spieler nicht immer erreichen
+- **`Leben`**: Eigene Lebensanzeige, die fest auf dem Bildschirm ist. De Boss hat mehrere Hurtboxen für jeweils Torso, Kopf und Beine. Erst wenn alle Lebenspunkte 0 sind ist der Boss besiegt
+- **`Tracking`**: Statt Tracking Box hat der boss einen Trigger. Wenn man mit diesem kollidiert, verfolgt der Boss einen unabhängig von Sichtweite
+
+#### 4. Der Geist
+
+#### 5. Der Slime
 
 ---
 
