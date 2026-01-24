@@ -86,7 +86,15 @@ Nach der Animation wird die HitBox wieder deaktiviert und unsichtbar gemacht. Zu
 **Fernkampfangriff (Feuerball)**
 
 Der Fernkampfangriff verwendet die extra Szene 'fireball.tscn', welche einfach nur eine HitBox, einen AnimatedSprite2D und ein CollisionShape hat. Sobald der Fernkampfangriff gestartet wird, wird die Szene neben dem Spieler und angepasst daran in welche Richtung man schaut instanziiert und fliegt dann in die gewünschte Richtung. Abhängig vom Namen der aktuellen Szene wird festgemacht in welchem Level man ist (OOP, Mathe, Tutorial) und die Attacke hat dann entsprechend eine andere Animation (Kapsel, Taschenrechner, Feuerball). Wenn das Projektil eine Wand oder einen Gegner trifft wird die 'die' Animation abgespielt und das Projektil wird mit 'queue_free()' aus der Szene befreit.
+
+<p align="center">
+<img width="523" height="204" alt="image" src="https://github.com/user-attachments/assets/de677979-bd72-4cd5-ac05-951b1ea27d79" />
+</p>
+
 Genau wie bei der Heal-Fähigkeit wird im Spiel angezeigt, wie viele Aufladungen die Fernkampfattacke hat mit dem einzigen Unterschied, dass diese sich mit der Zeit wieder auflädt und nicht mit gemachtem Schaden. So hat der Angriff am Anfang zwei maximale Aufladungen und die Abklingzeit einer Aufladung liegt bei 5 Sekunden. Im Shop können mehr Aufladungen gekauft werden.
+<p align="center">
+<img width="80" height="72" alt="image" src="https://github.com/user-attachments/assets/79e7103b-3074-4dd1-a768-80be10694bf6" />
+</p>
 
 #### Schaden & Feedback:
 Sollte man von einem Gegner getroffen werden, spielt eine kurze 'hit_flash' Animation und es startet eine kurzer Unverwundbarkeitszeit, in der man nicht getroffen werden kann. Außerdem wird man vom Gegner der dich getroffen hat weggestoßen und es gibt ein kurzes Kameraschütteln. 
