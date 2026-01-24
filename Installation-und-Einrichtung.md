@@ -19,7 +19,7 @@ Folgen Sie diesen Schritten, um die Entwicklungsumgebung für dieses Projekt ein
 #### 2. Repository klonen
 - Klonen Sie das Projekt auf Ihren lokalen Rechner:
   ```bash
-  [git clone https://github.com/panta666/Godot.git](git clone https://github.com/panta666/Godot.git)
+  git clone https://github.com/panta666/Godot.git
   ```
 
 #### 3. Projekt öffnen
