@@ -47,8 +47,7 @@ Mithilfe des `jump_count`, werden Sprünge in der Luft verfolgt und maximal zwei
 
 Der Dash eine kurzzeitige Geschwindigkeitserhöhung (`DASH_SPEED = 700.0`), währenddessen keine anderen Bewegungseingaben akzeptiert werden. Außerdem verleiht er Unverwundbarkeit, indem die `HurtBox` deaktiviert wird. Zusätzlich dazu wird mithilfe der Node 'GPUParticles2D' ein Ghosting-Effekt des Spielers dargestellt, bei dem eine etwas durchsichtigere Silhouette hinter dem Spieler erscheint und nach kurzer Zeit immer wieder verschwindet. Dafür wird die Lebenszeit des Nodes auf 0.5 Sekunden gestellt, die 'Visibility' auf 'true' und die Farbe wird etwas durchsichtiger gemacht.
 <p align="center">
-  <img width="570" height="198" alt="image"
-       src="https://github.com/user-attachments/assets/412bd8df-8654-4929-a18f-660b0051cea3" />
+<img width="281" height="111" alt="image" src="https://github.com/user-attachments/assets/045510a0-18e1-4bf8-b2e4-842b7428d5ec" />
 </p>
 
 **Crouching**
@@ -61,7 +60,8 @@ Indem man "V" gedrückt hält kann man sich heilen. Dabei wird darf der Spieler 
 <p align="center">
 <img width="199" height="212" alt="image" src="https://github.com/user-attachments/assets/eccff092-2116-4d12-996e-9d6ca70392c6" />
 </p>
-Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilungen limitiert. Um diese Limitierung auch anzeigen zu können wird ein 'TextureButton' mit einer 'TextureProgressBar' und einem 'Label' genutzt, welche anzeigt wie viele Aufladungen man hat und wie weit die nächsten Aufladung entfernt ist. 
+Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilungen limitiert. Um diese Limitierung auch anzeigen zu können wird ein 'TextureButton' mit einer 'TextureProgressBar' und einem 'Label' genutzt, welche anzeigt wie viele Aufladungen man hat und wie weit die nächsten Aufladung entfernt ist.
+
 <p align="center">
 <img width="78" height="61" alt="image" src="https://github.com/user-attachments/assets/fca825a7-c00a-4182-b08d-d560d73e9427" />
 </p>
@@ -84,9 +84,7 @@ Der Fernkampfangriff verwendet die extra Szene 'fireball.tscn', welche einfach n
 Genau wie bei der Heal-Fähigkeit wird im Spiel angezeigt, wie viele Aufladungen die Fernkampfattacke hat mit dem einzigen Unterschied, dass diese sich mit der Zeit wieder auflädt und nicht mit gemachtem Schaden. So hat der Angriff am Anfang zwei maximale Aufladungen und die Abklingzeit einer Aufladung liegt bei 5 Sekunden. Im Shop können mehr Aufladungen gekauft werden.
 
 #### Schaden & Feedback:
-- **Knockback**: Bei einem Treffer wird der Spieler von der `attacker_pos`, also der aktuellen Position des Gegners weggestoßen.
-- **Unverwundbarkeitsframes**: Kurzer Zeitraum nach dem Erleiden von Schaden, in dem der Spieler immun ist.
-- **Kameraschütteln**: Ein prozeduraler Schütteleffekt, der bei Schaden ausgelöst wird, um die Wirkung zu verstärken.
+Sollte man von einem Gegner getroffen werden, spielt eine kurze 'hit_flash' Animation und es startet eine kurzer Unverwundbarkeitszeit, in der man nicht getroffen werden kann. Außerdem wird man vom Gegner der dich getroffen hat weggestoßen und es gibt ein kurzes Kameraschütteln. 
 
 #### Healthwave:
 
