@@ -98,6 +98,11 @@ Genau wie bei der Heal-Fähigkeit wird im Spiel angezeigt, wie viele Aufladungen
 
 #### Schaden & Feedback:
 Sollte man von einem Gegner getroffen werden, spielt eine kurze 'hit_flash' Animation und es startet eine kurzer Unverwundbarkeitszeit, in der man nicht getroffen werden kann. Außerdem wird man vom Gegner der dich getroffen hat weggestoßen und es gibt ein kurzes Kameraschütteln. 
+<p align="center">
+<img width="176" height="193" alt="image" src="https://github.com/user-attachments/assets/8ea2e830-d81e-4d07-ba6c-2fb72e05db0e" />
+</p>
+
+
 
 #### Healthwave:
 
