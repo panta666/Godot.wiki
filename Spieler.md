@@ -67,6 +67,7 @@ Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilu
 </p>
 Die Aufladung der Heal-Fähigkeit erreicht man indem man Schaden an Gegnern macht. Dafür wird bei einem Treffer auf einen Gegner ein Signal ('signal damaged(amount)') ausgelöst, welches den 'amount' an Schaden an den Spieler weitergibt und somit berechnet, wieviel Schaden noch gemacht werden muss um eine neue Aufladung zu erhalten. Eine höhere Maximale Anzahl an Heilungen kann im Shop gekauft werden.
 <br>
+
 **Leitern & Wasser**
 
 Enthält spezifische Logik zum Klettern und zum Erleiden von periodischem Schaden im Wasser.
