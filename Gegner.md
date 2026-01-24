@@ -426,6 +426,12 @@ func _on_health_depleted() -> void:
 ```
 Zwei neue Slimes des unteren Typs (hier 4) werden instanziiert und der Szene hinzugefügt. Ihre Kollisions-Ebenen werden gesetzt, um direkte Kollision mit dem Spieler zu vermeiden. Die Positionen werden mit einem Offset gesetzt. Zuletzt wird ihr Scale angepasst, damit sie kleiner sind, als der vorherige Slime, mit dessen Skript sie instanziiert wurden. Deswegen hat `Slime_1.tscn` kein eigene Skript, denn diese Szene soll keine weiteren Slimes instanziieren.
 
+#### 6. Mathe-Boss
+Der Endboss des Mathelevels. Hat ein eigenes Skript, das von `generic_enemy.gd` erbt.
+Besondere Merkmale:
+- **`Angriffe`**: Hat 3 Fernkampf und einen Nahkampfangriff. Der Nahkampfangriff ist ein weitflächiger Angriff, der den Spieler auf Distanz halten soll
+- **`Verletzbarkeit`**: Der Matheboss ist unverletzbar. Wenn er eine bestimmte Anzahl an Attacken durchgeführt hat, gibt es ein kurzes Zeitfenster, in dem man den Boss angreifen kann und er wehrlos ist
+
 ---
 
 
