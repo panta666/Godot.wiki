@@ -2,6 +2,13 @@
 
 Folgen Sie diesen Schritten, um die Entwicklungsumgebung für dieses Projekt einzurichten.
 
+### Gebautes Artefakt zum dirket spielen
+
+- Im Actions Tag den letzten release build auswählen: https://github.com/panta666/Godot/actions
+- Bei den Artifacts das passende Betriebssystem auswählen
+- Entpacken
+- Losspielen
+
 [English Version](Installation-and-Setup-EN)
 
 #### 1. Godot herunterladen
@@ -12,7 +19,7 @@ Folgen Sie diesen Schritten, um die Entwicklungsumgebung für dieses Projekt ein
 #### 2. Repository klonen
 - Klonen Sie das Projekt auf Ihren lokalen Rechner:
   ```bash
-  git clone <repository-url>
+  [git clone https://github.com/panta666/Godot.git](git clone https://github.com/panta666/Godot.git)
   ```
 
 #### 3. Projekt öffnen
@@ -21,7 +28,8 @@ Folgen Sie diesen Schritten, um die Entwicklungsumgebung für dieses Projekt ein
 - Wählen Sie die Datei `project.godot` aus und klicken Sie auf **Öffnen**.
 
 #### 4. Projektstruktur
-- `scenes/`: Enthält alle .tscn-Dateien (Level, Spieler, UI).
-- `scripts/`: Alle GDScript-Dateien.
+- `src/`: Enthält alle Grundfunktionalitäten des Spiels.
+- `export/`: Ordner in dem regulär die spielbaren Dateien für die OS kommen.
 - `assets/`: Texturen, Audio und andere Rohdaten.
 - `addons/`: Drittanbieter-Plugins wie Dialogic.
+- `resources`: Enthält benutzerdefinierte Datensätze (.tres) für Spielinhalte wie Quests, Items und NPC-Konfigurationen.
