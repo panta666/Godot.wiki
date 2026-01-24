@@ -31,7 +31,7 @@ func sit_on_chair(target_pos: Vector2) -> void:
 
 ---
 
-### Traumwelt-Spieler (`player_dreamworld.gd`) von David Otten
+### Traumwelt-Spieler (`player_dreamworld.gd`)
 
 **Allgemeines**
 
@@ -91,7 +91,7 @@ Der Fernkampfangriff verwendet die extra Szene 'fireball.tscn', welche einfach n
 <img width="523" height="204" alt="image" src="https://github.com/user-attachments/assets/de677979-bd72-4cd5-ac05-951b1ea27d79" />
 </p>
 
-Genau wie bei der Heal-Fähigkeit wird im Spiel angezeigt, wie viele Aufladungen die Fernkampfattacke hat mit dem einzigen Unterschied, dass diese sich mit der Zeit wieder auflädt und nicht mit gemachtem Schaden. So hat der Angriff am Anfang zwei maximale Aufladungen und die Abklingzeit einer Aufladung liegt bei 5 Sekunden. Im Shop können mehr Aufladungen gekauft werden.
+Genau wie bei der Heal-Fähigkeit wird im Spiel angezeigt wie viele Aufladungen die Fernkampfattacke hat mit dem einzigen Unterschied, dass diese sich mit der Zeit wieder auflädt und nicht mit gemachtem Schaden. So hat der Angriff am Anfang zwei maximale Aufladungen und die Abklingzeit einer Aufladung liegt bei 5 Sekunden. Im Shop können mehr Aufladungen gekauft werden.
 <p align="center">
 <img width="80" height="72" alt="image" src="https://github.com/user-attachments/assets/79e7103b-3074-4dd1-a768-80be10694bf6" />
 </p>
@@ -109,21 +109,6 @@ Die Healthwave zeigt an wie viele Lebenspunkte der Spieler noch hat. Um diese da
 <img width="165" height="96" alt="image" src="https://github.com/user-attachments/assets/76a9820e-7c35-4b33-9ec0-bdc37f8703e1" />
 </p>
 
-
-
-```gdscript
-func handle_jump():
-	if is_on_floor() or coyote_timer > 0.0:
-		velocity.y = JUMP_VELOCITY
-		jump_count = 1
-		coyote_timer = 0.0
-	elif is_double_jump_allowed and jump_count < MAX_JUMPS:
-		velocity.y = JUMP_VELOCITY
-		jump_count = 2
-		is_double_jumping = true
-```
-
----
 
 ### Upgrades & Persistenz
 Der Traumwelt-Spieler initialisiert seine Fähigkeiten in `_ready()` durch Auslesen der `SaveManager.save_data`.
