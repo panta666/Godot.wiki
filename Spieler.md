@@ -47,6 +47,9 @@ Mithilfe des `jump_count`, werden Sprünge in der Luft verfolgt und maximal zwei
 
 Der Dash eine kurzzeitige Geschwindigkeitserhöhung (`DASH_SPEED = 700.0`), währenddessen keine anderen Bewegungseingaben akzeptiert werden. Außerdem verleiht er Unverwundbarkeit, indem die `HurtBox` deaktiviert wird. Zusätzlich dazu wird mithilfe der Node 'GPUParticles2D' ein Ghosting-Effekt des Spielers dargestellt, bei dem eine etwas durchsichtigere Silhouette hinter dem Spieler erscheint und nach kurzer Zeit immer wieder verschwindet. Dafür wird die Lebenszeit des Nodes auf 0.5 Sekunden gestellt, die 'Visibility' auf 'true' und die Farbe wird etwas durchsichtiger gemacht.
 
+<img width="570" height="198" alt="image" src="https://github.com/user-attachments/assets/412bd8df-8654-4929-a18f-660b0051cea3" />
+
+
 **Crouching**
 
 Wenn man sich duckt wird die Form der Collision-Shape des Spielers verkleinert um auch durch engere Passagen des Levels zu kommen. Auch die Position der Collision-Shape muss angepasst werden, um einen kleinen Fall beim Initialen Crouching zu verhindern. Falls die Taste "S" zum Ducken losgelassen wird, testet ein Raycast, ob über dem Spieler ein Objekt ist und hält den Spieler geduckt, um zu verhindern, dass man z.B. in Wänden stecken bleibt.
