@@ -286,10 +286,100 @@ Besondere Merkmale:
 - **`Angriffe`**: Der Boss fügt einen höheren Schaden zu. Angriffe können aufgrund der Größe den Spieler nicht immer erreichen
 - **`Leben`**: Eigene Lebensanzeige, die fest auf dem Bildschirm ist. De Boss hat mehrere Hurtboxen für jeweils Torso, Kopf und Beine. Erst wenn alle Lebenspunkte 0 sind ist der Boss besiegt
 - **`Tracking`**: Statt Tracking Box hat der boss einen Trigger. Wenn man mit diesem kollidiert, verfolgt der Boss einen unabhängig von Sichtweite
+```gdscript
+var player
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		if player == null:
+			player = body
+		else:
+			player = null
+			
+func _get_player() -> Node2D:
+	return player
+```
+- **`Boss Sieg`**: Besiegt man den Boss, werden neue Level freigeschaltet. EIn Szenewechsel zu `Real_World` findet statt. Die methode `die()` zeigt, dass der Boss erst besiegt ist, wenn alle Lebensanzeigen leer sind, und wie die Level freigeschaltet werden.
+```gdscript
+func die() -> void:
+	if head_broken and torso_broken and legs_broken:
+
+		bar_instance._deplete()
+		print("Level One Bereich betreten! OOP Level 2 freischalten.")
+
+		# Level 2 für OOP freischalten
+		GlobalScript.unlock_level(GlobalScript.classrooms.oop, 2)
+
+		# LevelUI aktualisieren, falls vorhanden
+		var classroom = get_tree().current_scene
+		if classroom.has_node("LevelUI"):
+			var level_ui = classroom.get_node("LevelUI") as CanvasLayer
+			# level_ui muss die unlock Funktion oder update_level_button nutzen
+			if "unlock_oop_level" in level_ui:
+				level_ui.unlock_oop_level(1)
+			else:
+				level_ui.update_level_button()
+				
+		await _return_to_classroom()
+		queue_free()
+```
 
 #### 4. Der Geist
+Der Geist ist einer von zwei Gegnern im Mathe-Level. Er hat ein eigenes Skript `ghost_enemy.gd`, welches von `generic_enemy.gd` erbt
+Besondere Merkmale:
+- **`Angriffe`**: Der Geist verfügt über nur einen Fernkampfangriff
+- **`Verletzbarkeit`**: Über dem Geist erscheint eine zufällige Zahl. Nur wenn die Zahl eine Primzahl ist, kann er angegriffen werden. Greift man den Geist an, wenn dort keine Primzahl ist, sow bekommt man selber etwas Schaden
+Wie man am folgenden Skript sieht, sind aus Geschwindigkeitsgründen und damit man die Wahrscheinlichkeiten selber kontrollieren kann, Arrays angelegt, mit Primzahlen und Nicht-Primzahlen von 1 bis 99.
+```gdscript
+var primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
+
+var non_primes = [1, 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28, 30, 32, 33, 34,
+				 35, 36, 38, 39, 40, 42, 44, 45, 46, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 60, 62, 63, 64, 
+				 65, 66, 68, 69, 70, 72, 74, 75, 76, 77, 78, 80, 81, 82, 84, 85, 86, 87, 88, 90, 91, 92, 93, 
+				 94, 95, 96, 98, 99]
+```
+Die Zahl-Szene über dem Geist ist eine eigen Szene, wegen der Spiegelung aller Komponenten beim drehen ist es kein Child des Geist. Es wird im Skript durch Random Number Generation entschieden, ob der Geist verwundbar werden soll. Daraufhin wird das `immortality`-Attribut des `health`-objekt des Geistes entweder auf true oder false gesetzt. Die Zahl wird bei `immortality = false` auf eine Primzahl gesetzt, die zufällig aus dem Primzahl-Array gewählt wird. Andersrum wird sie auf eine zufällige andere Zahl gesetzt aus dem 'non_primes' Array. Zuletzt wird eine bestimmte Zeit gewartet, bis sich die Methode wieder selbst aufruft.
+```gdcsript
+func generate_number() -> void:
+	if randi_range(1, 3) == 2:
+		invincible = false
+		health.immortality = false
+		text.text = str(primes.pick_random())
+	else:
+		invincible = true
+		health.immortality = true
+		text.text = str(non_primes.pick_random())
+	
+	await get_tree().create_timer(8).timeout
+	generate_number()
+```
+
 
 #### 5. Der Slime
+Der SLime ist einer von zwei Gegnern im Mathe-Level. Er besteht eigentlich aus mehreren Szenen, alle mit ihren eigenen Skripten. Es gibt Skripte und zugehörige Szenen: `slime_8.gd`, `slime_4.gd`, `slime_2.gd`. `slime_1.tscn` hat kein eigenes Skript. Alle genannten Skripte erben von `generic_enemy.gd`. 
+Besondere Merkmale:
+- **`Spaltung`**: Sind die Lebenspunkte eines Slime erschöpft, initialisiert er zwei weitere Slimes. Diese Slimes haben dann die Hälfte der Zahl des vorherigen Slimes und sind kleiner, haben eine kleinere Größe und Schaden, aber einen kürzeren `Attack_Cooldown`
+Hier aus dem Skript vom `Slime_8.tscn`:
+```gdcsript
+func _on_health_depleted() -> void:
+	healthbar._deplete()
+	var slime = slime_scene.instantiate()
+	var slime2 = slime_scene.instantiate()
+	get_tree().root.add_child(slime)
+	get_tree().root.add_child(slime2)
+	
+	slime.collision_layer = 4
+	slime2.collision_layer = 4
+	
+	slime.position = global_position + slime_offset
+	slime2.position = global_position + slime_offset2
+	
+	slime.scale = Vector2(slime_scale, slime_scale)
+	slime2.scale = Vector2(slime_scale, slime_scale)
+	
+	queue_free()
+```
+Zwei neue Slimes des unteren Typs (hier 4) werden instanziiert und der Szene hinzugefügt. Ihre Kollisions-Ebenen werden gesetzt, um direkte Kollision mit dem Spieler zu vermeiden. Die Positionen werden mit einem Offset gesetzt. Zuletzt wird ihr Scale angepasst, damit sie kleiner sind, als der vorherige Slime, mit dessen Skript sie instanziiert wurden. Deswegen hat `Slime_1.tscn` kein eigene Skript, denn diese Szene soll keine weiteren Slimes instanziieren.
 
 ---
 
