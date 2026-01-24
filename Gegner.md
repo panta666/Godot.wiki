@@ -263,6 +263,51 @@ func _process(_delta: float) -> void:
 ```
 
 #### Projektil
+Es gibt zwei Projektilarten. Die Szenen `Projectile.tsn` und `exploding_projectile.tscn`, dessen Skript von `projectile.gd` erbt. Projektile werden von Gegnern beim Fernkampfangriff instanziiert, um dem Spieler auf Distanz Schaden zuzufügen.
+Wichttige Variablen:
+- **`speed`**: Geschwindigkeit, float-Datentyp
+- **`apply_gravity `**: boolean, bestimmt, ob es Gravitation Auswirkung auf das Projektil haben soll
+- **`velocity`**: Richtung skalliert mit Geschwindigkeit und addiert mit Gravitationsauswirkung
+- **`exception`**: Node2D, diese Szene soll keine Auswirkung auf das Porjektil haben
+In dem Skript `projectile.gd` wird die Richtung gesetzt. Die Velocity ist der Wert, der die Positionsbewegung bestimmt. 
+```gdscript
+func set_direction(dir: Vector2):
+	velocity = dir.normalized() * speed
+
+func _physics_process(delta):
+	# Apply gravity
+	if apply_gravity:
+		velocity.y += gravity * delta
+
+	# Move projectile
+	position += velocity * delta
+```
+Als Komponenten hat das Projektil ene CollisionShape2D. Wenn diese eine Kollision registriert, wird das Projektil aus der Szene gelöscht. Außerdem hat das Projektil ein Sprite2D, zur visuellen Darstellung und eine HitBox, um Schaden dem Spieler schaden zuzufügen.
+```gdscript
+func _on_body_entered(body: Node2D) -> void:
+	if exception == null or body != exception:
+		queue_free()
+```
+Die Szene `exploding_projectile` funktioniert sehr ähnlich. Sie unterscheidet sich nur dadurch, dass vor dem löschen, wenn also eine Kollision festgestellt wurde, eine explosions-szene instanziiert wird. 
+```gdscript
+func _on_body_entered(body: Node2D) -> void:
+	if exception == null or body != exception:
+		var explosion = explosion_scene.instantiate()
+		explosion.scale = size
+		explosion.duration = duaration
+		explosion.damage = damage
+		explosion.global_position = global_position
+		get_tree().current_scene.add_child(explosion)
+		queue_free()
+```
+Die Szene `explosion.tscn` hat einen AnimatedSprite2D, einen Timer und eine HitBox. `duration` bestimmt die Länge des Timer und `damage` den Schaden der HitBox. Der Tinmer wird sofort bei `_ready()` gestartet. Die Animation wird dann, ähnlich wie bei Gegnerangriffen, skaliert zur `duration` abgespielt. Wenn der Timer ein `timeout` Signal sendet, also zu Ende ist, wird die Instanz der `explosion.tscn` aus der Szene gelöscht.
+```gdscript
+func _play_animation_scaled(name: String, duration: float) -> void:
+	var frames := sprite.sprite_frames
+	var speed := (frames.get_frame_count(name)-1) / duration
+	frames.set_animation_speed(name, speed)
+	sprite.play(name)
+```
 
 ### Spezifische Gegnertypen
 
