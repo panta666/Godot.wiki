@@ -27,7 +27,7 @@ Der `Generic_Enemy` ist die Basisvorlage. Er verwendet die Klasse `Enemy`, die i
 - **`HitBox`**: Fügt dem Spieler bei Nahkampfangriffen Schaden zu (Layer 12, Mask 13).
 - **`Vision RayCasts`**: `Vision_Front` und `Vision_Back` zur Erkennung des Spielers in Reichweite.
 - **`RayCasts für Navigation`**: `RaycastDownRight` und `RayCastRight`, um zu verhindern, dass der Gegner von Kanten stürzt oder gegen Wände läuft.
-- **`Tracking_Box`**: Eine `Area2D`, die Spieler in einem größeren Radius erkennt, um über die direkte Erkennung hinaus zu gewärleisten, dass der Spieler noch vom Gegner erkannt wird, auch wenn er aus dem direkten Sichtfeld (Vision Raycasts) verschwunden ist. Wenn der Spieler springt oder auf einer Platform über oder unter dem Gegner ist, so greift der Gegner nicht an und hat keine aktive Verfolgung mehr
+- **`Tracking_Box`**: Eine `Area2D`, die Spieler in einer größeren Fläche erkennt, um über die direkte Erkennung hinaus zu gewärleisten, dass der Spieler noch vom Gegner erkannt wird, auch wenn er aus dem direkten Sichtfeld (Vision Raycasts) verschwunden ist. Wenn der Spieler springt oder auf einer Platform über oder unter dem Gegner ist, greift der Gegner nicht an und hat keine aktive Verfolgung mehr
 
 #### Kern-Zustandsfunktionen:
 - `_physics_process(delta)`: Verwaltet Gravitation und Bewegung.
@@ -282,7 +282,7 @@ func _physics_process(delta):
 	# Move projectile
 	position += velocity * delta
 ```
-Als Komponenten hat das Projektil ene CollisionShape2D. Wenn diese eine Kollision registriert, wird das Projektil aus der Szene gelöscht. Außerdem hat das Projektil ein Sprite2D, zur visuellen Darstellung und eine HitBox, um Schaden dem Spieler schaden zuzufügen.
+Als Komponenten hat das Projektil eine CollisionShape2D. Wenn diese eine Kollision registriert, wird das Projektil aus der Szene gelöscht. Außerdem hat das Projektil ein Sprite2D, zur visuellen Darstellung und eine HitBox, um Schaden dem Spieler schaden zuzufügen.
 ```gdscript
 func _on_body_entered(body: Node2D) -> void:
 	if exception == null or body != exception:
