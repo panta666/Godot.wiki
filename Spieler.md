@@ -53,20 +53,22 @@ Wenn man sich duckt wird die Form der Collision-Shape des Spielers verkleinert u
 
 **Heal-Ability**
 
-Indem man "V" gedrückt hält kann man sich heilen. Dabei wird darf der Spieler sich nicht bewegen, angegriffen werden, oder und der Luft sein, da die Fähigkeit sonst abgebrochen wird. Sobald der Heilprozess beginnt, wird die Variable 'is_healing' auf 'true' gesetzt und ein Timer startet für zwei Sekunden. Bei Ablauf des Timers wird der Spieler um 15 Health geheilt. Ähnlich wie beim Dash werden mithilfe von "GPUParticles2D" zwei Nachbilder Links und Rechts vom eigentlichen Spieler angezeigt, um deutlich zu machen, dass dieser gerade heilt. Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilungen limitiert. Um diese Limitierung auch anzeigen zu können wird ein 'TextureButton' mit einer 'TextureProgressBar' und einem 'Label' genutzt, welche anzeigt wie viele Aufladungen man hat und wie nah man an der nächsten Aufladung ist. Die Aufladung der Heal-Fähigkeit erreicht man indem man Schaden an Gegnern macht. Dafür wird bei einem Treffer auf einen Gegner ein Signal ('signal damaged(amount)') ausgelöst, welches den 'amount' an Schaden an den Spieler weitergibt und somit berechnet, wieviel Schaden noch gemacht werden muss um eine neue Aufladung zu erhalten.
+Indem man "V" gedrückt hält kann man sich heilen. Dabei wird darf der Spieler sich nicht bewegen, angegriffen werden, oder und der Luft sein, da die Fähigkeit sonst abgebrochen wird. Sobald der Heilprozess beginnt, wird die Variable 'is_healing' auf 'true' gesetzt und ein Timer startet für zwei Sekunden. Bei Ablauf des Timers wird der Spieler um 15 Health geheilt. Ähnlich wie beim Dash werden mithilfe von "GPUParticles2D" zwei Nachbilder Links und Rechts vom eigentlichen Spieler angezeigt, um deutlich zu machen, dass dieser gerade heilt. Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilungen limitiert. Um diese Limitierung auch anzeigen zu können wird ein 'TextureButton' mit einer 'TextureProgressBar' und einem 'Label' genutzt, welche anzeigt wie viele Aufladungen man hat und wie weit die nächsten Aufladung entfernt ist. Die Aufladung der Heal-Fähigkeit erreicht man indem man Schaden an Gegnern macht. Dafür wird bei einem Treffer auf einen Gegner ein Signal ('signal damaged(amount)') ausgelöst, welches den 'amount' an Schaden an den Spieler weitergibt und somit berechnet, wieviel Schaden noch gemacht werden muss um eine neue Aufladung zu erhalten. Eine höhere Maximale Anzahl an Heilungen kann im Shop gekauft werden.
 
 **Leitern & Wasser**
 
 Enthält spezifische Logik zum Klettern und zum Erleiden von periodischem Schaden im Wasser.
 
 #### Kampfsystem:
-**Nahkampfangriffe
 
-Richtungshiebe (Oben, Unten, Seite).
-Wenn der Spieler einen Gegner in der Luft mit einem Abwärtshieb trifft, prallt er nach oben ab (`velocity.y = JUMP_VELOCITY`).
-- **Fernkampfangriff (Feuerball)**: Verwendet ein Ladungssystem.
-  - Maximale Ladungen können über Shop-Upgrades erhöht werden.
-  - Ladungen laden sich automatisch über `RANGE_ATTACK_RECHARGE_TIME` (5.0s) wieder auf.
+**Nahkampfangriffe**
+
+Für die Nahkampfangriffe gibt es vier verschiedene Hitboxen (HitBoxRight, HitBoxLeft, HitBoxDown, HitBoxUp) welche Standardmäßig deaktiviert sind. Wenn nun ein Angriff stattfindet (Linksklick wird gedrückt) wird erst getestet ob die "S" oder "W" gedrückt ist, da dann 'HitBoxDown' oder HitBoxUp' aktiviert wird. Ansonsten wird die HitBox aktiviert, welche in die Richtung zeigt in die der Spieler schaut. Um einen Angriff zu zeigen wird gleichzeitig der AnimatedSprite2D der HitBox sichtbar gemacht und die Angriffsanimation wird abgespielt. Nach der Animation wird die HitBox wieder deaktiviert und unsichtbar gemacht. Zusätzlich dazu startet ein Kurzer Timer ('attack_timer') währenddessen kein neuer Angriff gestartet werden kann. Sollte der Spieler einen Gegner in der Luft mit einem Abwärtshieb treffen, prallt er nach oben ab.
+
+**Fernkampfangriff (Feuerball)**
+
+Der Fernkampfangriff verwendet die extra Szene 'fireball.tscn', welche einfach nur eine HitBox, einen AnimatedSprite2D und ein CollisionShape hat. Sobald der Fernkampfangriff gestartet wird, wird die Szene neben dem Spieler und angepasst daran in welche Richtung man schaut instanziiert und fliegt dann in die gewünschte Richtung. Abhängig vom Namen der aktuellen Szene wird festgemacht in welchem Level man ist (OOP, Mathe, Tutorial) und die Attacke hat dann entsprechend eine andere Animation (Kapsel, Taschenrechner, Feuerball). Wenn das Projektil eine Wand oder einen Gegner trifft wird die 'die' Animation abgespielt und das Projektil wird mit 'queue_free()' aus der Szene befreit.
+Genau wie bei der Heal-Fähigkeit wird im Spiel angezeigt, wie viele Aufladungen die Fernkampfattacke hat mit dem einzigen Unterschied, dass diese sich mit der Zeit wieder auflädt und nicht mit gemachtem Schaden. So hat der Angriff am Anfang zwei maximale Aufladungen und die Abklingzeit einer Aufladung liegt bei 5 Sekunden. Im Shop können mehr Aufladungen gekauft werden.
 
 #### Schaden & Feedback:
 - **Knockback**: Bei einem Treffer wird der Spieler von der `attacker_pos`, also der aktuellen Position des Gegners weggestoßen.
