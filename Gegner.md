@@ -401,9 +401,9 @@ func generate_number() -> void:
 
 
 #### 5. Der Slime
-Der SLime ist einer von zwei Gegnern im Mathe-Level. Er besteht eigentlich aus mehreren Szenen, alle mit ihren eigenen Skripten. Es gibt Skripte und zugehörige Szenen: `slime_8.gd`, `slime_4.gd`, `slime_2.gd`. `slime_1.tscn` hat kein eigenes Skript. Alle genannten Skripte erben von `generic_enemy.gd`. 
+Der Slime ist einer von zwei Gegnern im Mathe-Level. Er besteht eigentlich aus mehreren Szenen, alle mit ihren eigenen Skripten. Es gibt Skripte und zugehörige Szenen: `slime_8.gd`, `slime_4.gd`, `slime_2.gd`. `slime_1.tscn` hat kein eigenes Skript. Alle genannten Skripte erben von `generic_enemy.gd`. 
 Besondere Merkmale:
-- **`Spaltung`**: Sind die Lebenspunkte eines Slime erschöpft, initialisiert er zwei weitere Slimes. Diese Slimes haben dann die Hälfte der Zahl des vorherigen Slimes und sind kleiner, haben eine kleinere Größe und Schaden, aber einen kürzeren `Attack_Cooldown`
+- **`Spaltung`**: Sind die Lebenspunkte eines Slime erschöpft, instanziiert er zwei weitere Slimes. Diese Slimes haben dann die Hälfte der Zahl des vorherigen Slimes und sind kleiner, haben eine kleinere Größe und Schaden, aber einen kürzeren `Attack_Cooldown`
 Hier aus dem Skript vom `Slime_8.tscn`:
 ```gdcsript
 func _on_health_depleted() -> void:
