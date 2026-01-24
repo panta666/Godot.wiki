@@ -34,23 +34,28 @@ func sit_on_chair(target_pos: Vector2) -> void:
 ### Traumwelt-Spieler (`player_dreamworld.gd`) von David Otten
 
 **Allgemeines**
+
 Während der Plattform-Level spielt man als Dreamworld Player. Diese Version des Spielers verfügt über Grundangriffe und Bewegungen, sowie verschiedene zusätzliche Fähigkeiten, die man sich im Shop kaufen kann. Bei sämtlichen Fähigkeiten wird die entsprechende Animation (z.B. "idle", "run", "jump") angezeigt. Um zu verhindern, dass Animationen sich gegenseitig überschreiben hat jede Bewegung zu der eine Animation gehört eine Variable (is_bewegung/aktion). Anhand dessen werden in der Methode "update_animation" die Prioritäten geregelt, damit die Animationen richtig abgespielt werden.
 
 #### Fortgeschrittene Fähigkeiten:
 
-**Jump/ Doppelsprung
+**Jump/ Doppelsprung**
 
 Mithilfe des `jump_count`, werden Sprünge in der Luft verfolgt und maximal zwei Sprünge zugelassen. Sollte man in der Luft sein, ohne einen vorherigen Sprung gemacht zu haben ist lediglich ein Luft-Sprung erlaubt. Sobald man wieder auf dem Boden ist wird der 'jump_count' zurückgesetzt. Eine 0.1s Coyote-Time, erlaubt das Springen kurz nach dem Verlassen einer Plattform und macht so das Spielgefühl angenehmer.
-**Dash
+
+**Dash**
 
 Der Dash eine kurzzeitige Geschwindigkeitserhöhung (`DASH_SPEED = 700.0`), währenddessen keine anderen Bewegungseingaben akzeptiert werden. Außerdem verleiht er Unverwundbarkeit, indem die `HurtBox` deaktiviert wird. Zusätzlich dazu wird mithilfe der Node 'GPUParticles2D' ein Ghosting-Effekt des Spielers dargestellt, bei dem eine etwas durchsichtigere Silhouette hinter dem Spieler erscheint und nach kurzer Zeit immer wieder verschwindet. Dafür wird die Lebenszeit des Nodes auf 0.5 Sekunden gestellt, die 'Visibility' auf 'true' und die Farbe wird etwas durchsichtiger gemacht.
-**Crouching
+
+**Crouching**
 
 Wenn man sich duckt wird die Form der Collision-Shape des Spielers verkleinert um auch durch engere Passagen des Levels zu kommen. Auch die Position der Collision-Shape muss angepasst werden, um einen kleinen Fall beim Initialen Crouching zu verhindern. Falls die Taste "S" zum Ducken losgelassen wird, testet ein Raycast, ob über dem Spieler ein Objekt ist und hält den Spieler geduckt, um zu verhindern, dass man z.B. in Wänden stecken bleibt.
-**Heal-Ability
+
+**Heal-Ability**
 
 Indem man "V" gedrückt hält kann man sich heilen. Dabei wird darf der Spieler sich nicht bewegen, angegriffen werden, oder und der Luft sein, da die Fähigkeit sonst abgebrochen wird. Sobald der Heilprozess beginnt, wird die Variable 'is_healing' auf 'true' gesetzt und ein Timer startet für zwei Sekunden. Bei Ablauf des Timers wird der Spieler um 15 Health geheilt. Ähnlich wie beim Dash werden mithilfe von "GPUParticles2D" zwei Nachbilder Links und Rechts vom eigentlichen Spieler angezeigt, um deutlich zu machen, dass dieser gerade heilt. Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilungen limitiert. Um diese Limitierung auch anzeigen zu können wird ein 'TextureButton' mit einer 'TextureProgressBar' und einem 'Label' genutzt, welche anzeigt wie viele Aufladungen man hat und wie nah man an der nächsten Aufladung ist. Die Aufladung der Heal-Fähigkeit erreicht man indem man Schaden an Gegnern macht. Dafür wird bei einem Treffer auf einen Gegner ein Signal ('signal damaged(amount)') ausgelöst, welches den 'amount' an Schaden an den Spieler weitergibt und somit berechnet, wieviel Schaden noch gemacht werden muss um eine neue Aufladung zu erhalten.
-**Leitern & Wasser
+
+**Leitern & Wasser**
 
 Enthält spezifische Logik zum Klettern und zum Erleiden von periodischem Schaden im Wasser.
 
