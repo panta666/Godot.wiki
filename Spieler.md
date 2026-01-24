@@ -66,7 +66,6 @@ Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilu
 <img width="78" height="61" alt="image" src="https://github.com/user-attachments/assets/fca825a7-c00a-4182-b08d-d560d73e9427" />
 </p>
 Die Aufladung der Heal-Fähigkeit erreicht man indem man Schaden an Gegnern macht. Dafür wird bei einem Treffer auf einen Gegner ein Signal ('signal damaged(amount)') ausgelöst, welches den 'amount' an Schaden an den Spieler weitergibt und somit berechnet, wieviel Schaden noch gemacht werden muss um eine neue Aufladung zu erhalten. Eine höhere Maximale Anzahl an Heilungen kann im Shop gekauft werden.
-<br>
 
 **Leitern & Wasser**
 
@@ -76,7 +75,13 @@ Enthält spezifische Logik zum Klettern und zum Erleiden von periodischem Schade
 
 **Nahkampfangriffe**
 
-Für die Nahkampfangriffe gibt es vier verschiedene Hitboxen (HitBoxRight, HitBoxLeft, HitBoxDown, HitBoxUp) welche Standardmäßig deaktiviert sind. Wenn nun ein Angriff stattfindet (Linksklick wird gedrückt) wird erst getestet ob die "S" oder "W" gedrückt ist, da dann 'HitBoxDown' oder HitBoxUp' aktiviert wird. Ansonsten wird die HitBox aktiviert, welche in die Richtung zeigt in die der Spieler schaut. Um einen Angriff zu zeigen wird gleichzeitig der AnimatedSprite2D der HitBox sichtbar gemacht und die Angriffsanimation wird abgespielt. Nach der Animation wird die HitBox wieder deaktiviert und unsichtbar gemacht. Zusätzlich dazu startet ein Kurzer Timer ('attack_timer') währenddessen kein neuer Angriff gestartet werden kann. Sollte der Spieler einen Gegner in der Luft mit einem Abwärtshieb treffen, prallt er nach oben ab.
+Für die Nahkampfangriffe gibt es vier verschiedene Hitboxen (HitBoxRight, HitBoxLeft, HitBoxDown, HitBoxUp) welche Standardmäßig deaktiviert sind. Wenn nun ein Angriff stattfindet (Linksklick wird gedrückt) wird erst getestet ob die "S" oder "W" gedrückt ist, da dann 'HitBoxDown' oder HitBoxUp' aktiviert wird. Ansonsten wird die HitBox aktiviert, welche in die Richtung zeigt in die der Spieler schaut. Um einen Angriff zu zeigen wird gleichzeitig der AnimatedSprite2D der HitBox sichtbar gemacht und die Angriffsanimation wird abgespielt.
+
+<p align="center">
+<img width="200" height="194" alt="image" src="https://github.com/user-attachments/assets/938ad2a8-1ad4-41af-a93f-5cda54ba98af" />
+</p>
+
+Nach der Animation wird die HitBox wieder deaktiviert und unsichtbar gemacht. Zusätzlich dazu startet ein Kurzer Timer ('attack_timer') währenddessen kein neuer Angriff gestartet werden kann. Sollte der Spieler einen Gegner in der Luft mit einem Abwärtshieb treffen, prallt er nach oben ab.
 
 **Fernkampfangriff (Feuerball)**
 
