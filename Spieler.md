@@ -102,9 +102,13 @@ Sollte man von einem Gegner getroffen werden, spielt eine kurze 'hit_flash' Anim
 <img width="176" height="193" alt="image" src="https://github.com/user-attachments/assets/8ea2e830-d81e-4d07-ba6c-2fb72e05db0e" />
 </p>
 
-
-
 #### Healthwave:
+Die Healthwave zeigt an wie viele Lebenspunkte der Spieler noch hat. Um diese darzustellen wird mit der von Godot gegebenen Methode 'draw_polyline' eine Kurve gezeichnet, welche mit den aktuellen Lebenspunkten berechnet wird. Dabei verändert sich der verlauf der Kurve immer stärker, desto weniger Lebenspunkten man hat. Zu beginn ist sie blau und relativ flach, doch desto weniger Leben man hat desto schneller, höher und rötlicher wird sie.
+
+<p align="center">
+<img width="165" height="96" alt="image" src="https://github.com/user-attachments/assets/76a9820e-7c35-4b33-9ec0-bdc37f8703e1" />
+</p>
+
 
 
 ```gdscript
