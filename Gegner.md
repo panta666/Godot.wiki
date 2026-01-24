@@ -16,7 +16,7 @@ Der `Generic_Enemy` ist die Basisvorlage. Er verwendet die Klasse `Enemy`, die i
 - **`health_bar_position: Vector2`**: Position der Lebensanzeige relativ zum Gegner
 - **`SPEED`**: Normale Laufgeschwindigkeit
 - **`DASH_SPEED`**: Dash-Geschwindigkeit
-- **`STUN_TIME`**: Zeit die der Gegner handlungsunfähig nach einem Treffer des Spielers ist
+- **`STUN_TIME`**: Zeit, die der Gegner handlungsunfähig nach einem Treffer des Spielers ist
 - **`ATTACK_RANGE_FAR`**: Ab welcher Distanz der Gegner Fernangriffe startet
 - **`ATTACK_RANGE_NEAR`**: Ab welcher Distanz der Gegner Nahkampfangriffe startet
 
@@ -70,7 +70,7 @@ func _start_dash() -> void:
 	is_dashing = true
 	dashing_timer.start()
 ```
-Eine Dash-Geschwindigkeit `DASH_SPEED` wird während is_dashing True ist genutzt, statt der normalen Geschwindigkeit.
+Eine Dash-Geschwindigkeit `DASH_SPEED` wird während `is_dashing` = True genutzt, statt der normalen Geschwindigkeit.
 
 ```gdscript
 func _get_horizontal_speed() -> float:
@@ -104,7 +104,7 @@ func _get_visible_player() -> CharacterBody2D:
 func _is_player_in_tracking_box() -> bool:
 	return player and player in tracking_box.get_overlapping_bodies()
 ```
-Wird der Spieler direkt durch die `Vision-Raycasts` erkannt (in direkter Sichtlinie), richtet sich der Gegner zum Spieler aus (track_player) und versucht einen Angriff zu starten. Wird der Spieler nicht (mehr) direkt erkannt, wird dieser in der `Tracking-Box` gesucht. Wird er gefunden, so bleibt das Tracking des Spielers erhalten und die Variable gesetzt, aber es wird kein Angriff mehr ausgeführt und sich auch nicht mehr auf den Spieler zu bewegt. Dies wird getan, damit der Gegner den Spieler nicht sofort "vergisst", wenn er kurz aus der Sichtlinie oder nur leicht aus dem direkten Sichtbereich des Gegners verschwunden ist. Der Gegner bleibt in solchen Situationen also alarmiert, greift aber nicht mehr direkt an. Wenn sich der Spieler auch außerhalb der `Tracking-Box` befindet, dann geht der Gegner wieder ins Patrouillieren über.
+Wird der Spieler direkt durch die `Vision-Raycasts` erkannt (in direkter Sichtlinie), richtet sich der Gegner zum Spieler aus (track_player) und versucht einen Angriff zu starten. Wird der Spieler nicht (mehr) direkt erkannt, wird dieser in der `Tracking-Box` gesucht. Wird er gefunden, so bleibt das Tracking des Spielers erhalten und die Variable gesetzt, aber es wird kein Angriff mehr ausgeführt und sich auch nicht mehr auf den Spieler zu bewegt. Dies wird getan, damit der Gegner den Spieler nicht sofort "vergisst", wenn er kurz aus der Sichtlinie oder nur leicht aus dem direkten Sichtbereich des Gegners verschwunden ist. Der Gegner bleibt in solchen Situationen also alarmiert, greift aber nicht mehr direkt an. Wenn sich der Spieler außerhalb der `Tracking-Box` befindet, dann geht der Gegner wieder ins Patrouillieren über.
 ```gdscript
 func _handle_player_logic() -> void:
 	if _detect_player():
@@ -150,10 +150,10 @@ func _start_attack() -> void:
 		else:
 			_attack(_random_melee_attack())
 ```
-Es werden nun mehrere Variablen abgefragt, um zu prüfen, ob ein Angriff erlaubt ist. Danach wird gesetzt, dass kein Angriff mehr möglich ist, bis zum Ende dieses Angriffs, um Überlagerungen zu vermeiden. Hierauf werden zwei Arrays mit den Nahkampfangriffen und den Fernkampfangriffen abgefragt. Wenn eines keine Elemente hat, wird zufällig einer aus dem Array gewählt, der Angriffe hat. Wenn beide Arrays leer sind, wird kein Angriff durchgeführt. Sind beide gefüllt, wird die Nähe des Spielers geprüft. Ab einer bestimmten Entfernung werden Nahkampfangriffe gewählt, bei einer größeren Fernkampfangriffe. Die Angriffe in den Arrays, wenn mehr als eine brohanden, werden immer zufällig gewählt.
+Es werden nun mehrere Variablen abgefragt, um zu prüfen, ob ein Angriff erlaubt ist. Danach wird gesetzt, dass kein Angriff mehr möglich ist, bis zum Ende dieses Angriffs, um Überlagerungen zu vermeiden. Hierauf werden zwei Arrays mit den Nahkampfangriffen und den Fernkampfangriffen abgefragt. Wenn eines keine Elemente hat, wird zufällig einer aus dem Array gewählt, der Angriffe hat. Wenn beide Arrays leer sind, wird kein Angriff durchgeführt. Sind beide gefüllt, wird die Nähe des Spielers geprüft. Ab einer bestimmten Entfernung werden Nahkampfangriffe gewählt, bei einer größeren Fernkampfangriffe. Die Angriffe in den Arrays, wenn mehr als eine vorhanden, werden immer zufällig gewählt.
 
 ### Modularität der Angriffe
-Bevor erläutert wird, wie genau die Angriffe ablaufen, sollte zunächst die Struktur der Angriffe verteift werden. Nachdem ein Angriff aus einem Array gewählt wurde, wird dieser ausgeführt. Die Angriffe selber sind dabei Ressourcen. Sie werden permanent im Godot-Projekt gespeichert und können geladen werden. Sie sind sehr modular aufgebaut. Zur Verdeutlichung schauen wir uns einen Nahkampfangriff an. Die Ressource heißt Attack. 
+Bevor erläutert wird, wie genau die Angriffe ablaufen, sollte zunächst die Struktur der Angriffe vertieft werden. Nachdem ein Angriff aus einem Array gewählt wurde, wird dieser ausgeführt. Die Angriffe selber sind dabei Ressourcen. Sie werden permanent im Godot-Projekt gespeichert und können geladen werden. Sie sind modular aufgebaut. Zur Verdeutlichung schauen wir uns einen Nahkampfangriff an. Die Ressource heißt Attack. 
 ```gdscript
 extends Resource
 class_name Attack
@@ -177,9 +177,9 @@ enum movement_type {
 ```
 Die Ressource hat mehrere Attribute, deren Werte modular auf eine spezifische Attacke angepasst werden können. Ein Angriff benötigt eine pre-attack, vergleichbar mit dem Ausholen bei einem Faustschlag. Hierfür muss der Animationsname in das jeweilige Attribut gesetzt werden (pre_attack_animation_name). Zusätzlich muss die Länge der jeweiligen Schritte angegeben werden. Das ist die Grundstruktur einer Attacke: pre_attack (ausholen) --> attack (schlagen) --> post_attack (Faust wieder zum Körper ziehen). Jede dieser Schritte hat eine Animation und eine Länge. Außerdem wird die Hitbox-Position relativ zum Gegner, um dem Spieler an der richtigen Stelle, gemäß der Animation, Schaden zuzufügen, gesetzt. Dies sind die Variablen `hitbox_offset` und `hitbox_size`. Außerdem gibt es einen Angrifftypen, der durch ein enum-Datentyp repräsentiert wird. Dieser bestimmt die Bewegung eines Gegners während des Angriffs (Dash, Walk, None).
 
-### Ausführung des Angriffs
+#### Ausführung des Angriffs
 
-Hier wird die eben erläuterte Struktur ausgeführt. Pre_Attack, Attack und Post_Attack Animationen werden mit jeweiliger Länge nacheinander abgespielt, dabei wird die Bewegung durchgeführt, die Hitboxgröße und Position gesetzt und die Hitbox während der `Attack`-Phase aktiviert. Außerdem gibt es einen Attack-Token. Dieser sorgt dafür, dass der Angriff zurückgesetzt wird, wenn der Gegner durch den Angriff des Spielers (stun) unterbrochen wurde. Zuletzt wird der Attack Cooldown Timer gestartet, um zu schnell aufeinanderfolgende Angriffe zu verhindern.
+Hier wird die eben erläuterte Struktur ausgeführt. Pre_Attack, Attack und Post_Attack Animationen werden mit jeweiliger Länge nacheinander abgespielt, dabei wird die Bewegung durchgeführt, die Hitboxgröße und Position gesetzt und die Hitbox während der `Attack`-Phase aktiviert. Außerdem gibt es einen Attack-Token. Dieser sorgt dafür, dass der Angriff zurückgesetzt wird, wenn der Gegner durch den Angriff des Spielers (stun) unterbrochen wurde. Zuletzt wird der Attack `Cooldown_Timer` gestartet, um zu schnell aufeinanderfolgende Angriffe zu verhindern.
 ```gdscript
 func _attack(attack: Attack) -> void:
 	is_attacking = true
@@ -214,7 +214,7 @@ func _attack(attack: Attack) -> void:
 	attack_allowed = false
 	attack_cooldown.start()
 ```
-Der einzige Unterschied zum Fernkampfangriff besteht darin, dass es keine Animation für den Angriff an sich gibt. Es wird nur ein Projektil initialisiert.
+Der wesentlich Unterschied des Fernkampfangriff zum Nahkampfangriff besteht darin, dass es keine Animation für den Angriff an sich gibt. Es wird nur ein Projektil instantiiert.
 
 ### Schadenssystem
 Wird ein Schaden an der HurtBox festgestellt, so wird der Schaden von den Lebenspunkten des Gegners abgezogen. Außerdem erfährt der Gegner einen Knockback, der ihn zurückwirft und er wird kurz rot aufleuchten, um dies dem Spieler visuell darzustellen.
@@ -242,7 +242,7 @@ func _stun() -> void:
 
 #### Healthbar
 Die Lebensanzeige der Gegner wird durch die Szene `enemy_health_bar.tscn implementiert`. Diese befindet sich unter `res://src/features/enemies`.
-Durch eine TexturedProgressbar wird der Wert der Lebenspunkte des Gegners repräsentiert. Der Gegner wird als ganzes gespiegelt, wenn er sichd reht, weswegen sich die Lebensanzeige auch spiegeln würde. Um dies zu verhindern, ist sie als seperate Szene implementiert. Dadurch entsteht auch mehr Modularität, sodass man eigene Lebensanzeigen einfügen kann. Der Geger initialisiert die Healthbar und übergibt die eigene Instanz als Referenz für dieselbige. 
+Durch eine TexturedProgressbar wird der Wert der Lebenspunkte des Gegners repräsentiert. Der Gegner wird als ganzes gespiegelt, wenn er sich dreht, weswegen sich die Lebensanzeige auch spiegeln würde. Um dies zu verhindern, ist sie als seperate Szene implementiert. Dadurch entsteht auch mehr Modularität, sodass man eigene Lebensanzeigen einfügen kann. Der Geger initialisiert die Healthbar und übergibt die eigene Instanz als Referenz für dieselbige. 
 ```gdscript
 func _spawn_healthbar() -> void:
 	healthbar = healthbar_scene.instantiate()
@@ -263,8 +263,8 @@ func _process(_delta: float) -> void:
 ```
 
 #### Projektil
-Es gibt zwei Projektilarten. Die Szenen `Projectile.tsn` und `exploding_projectile.tscn`, dessen Skript von `projectile.gd` erbt. Projektile werden von Gegnern beim Fernkampfangriff instanziiert, um dem Spieler auf Distanz Schaden zuzufügen.
-Wichttige Variablen:
+Es gibt zwei Projektilarten. Die Szenen sind `Projectile.tsn` und `exploding_projectile.tscn`, dessen Skript von `projectile.gd` erbt. Projektile werden von Gegnern beim Fernkampfangriff instanziiert, um dem Spieler auf Distanz Schaden zuzufügen.
+Wichtige Variablen:
 - **`speed`**: Geschwindigkeit, float-Datentyp
 - **`apply_gravity `**: boolean, bestimmt, ob es Gravitation Auswirkung auf das Projektil haben soll
 - **`velocity`**: Richtung skalliert mit Geschwindigkeit und addiert mit Gravitationsauswirkung
@@ -288,7 +288,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if exception == null or body != exception:
 		queue_free()
 ```
-Die Szene `exploding_projectile` funktioniert sehr ähnlich. Sie unterscheidet sich nur dadurch, dass vor dem löschen, wenn also eine Kollision festgestellt wurde, eine explosions-szene instanziiert wird. 
+Die Szene `exploding_projectile` funktioniert ähnlich. Sie unterscheidet sich nur dadurch, dass vor dem löschen, wenn also eine Kollision festgestellt wurde, eine explosions-szene instanziiert wird. 
 ```gdscript
 func _on_body_entered(body: Node2D) -> void:
 	if exception == null or body != exception:
@@ -300,7 +300,7 @@ func _on_body_entered(body: Node2D) -> void:
 		get_tree().current_scene.add_child(explosion)
 		queue_free()
 ```
-Die Szene `explosion.tscn` hat einen AnimatedSprite2D, einen Timer und eine HitBox. `duration` bestimmt die Länge des Timer und `damage` den Schaden der HitBox. Der Tinmer wird sofort bei `_ready()` gestartet. Die Animation wird dann, ähnlich wie bei Gegnerangriffen, skaliert zur `duration` abgespielt. Wenn der Timer ein `timeout` Signal sendet, also zu Ende ist, wird die Instanz der `explosion.tscn` aus der Szene gelöscht.
+Die Szene `explosion.tscn` hat einen AnimatedSprite2D, einen Timer und eine HitBox. `duration` bestimmt die Länge des Timer und `damage` den Schaden der HitBox. Der Timer wird sofort bei `_ready()` gestartet. Die Animation wird dann, ähnlich wie bei Gegnerangriffen, skaliert zur `duration` abgespielt. Wenn der Timer ein `timeout` Signal sendet, also zu Ende ist, wird die Instanz der `explosion.tscn` aus der Szene gelöscht.
 ```gdscript
 func _play_animation_scaled(name: String, duration: float) -> void:
 	var frames := sprite.sprite_frames
@@ -330,7 +330,7 @@ Der Boss ist eine größere Version des generischen Gegners mit Mehrphasen-Logik
 Besondere Merkmale:
 - **`Angriffe`**: Der Boss fügt einen höheren Schaden zu. Angriffe können aufgrund der Größe den Spieler nicht immer erreichen
 - **`Leben`**: Eigene Lebensanzeige, die fest auf dem Bildschirm ist. De Boss hat mehrere Hurtboxen für jeweils Torso, Kopf und Beine. Erst wenn alle Lebenspunkte 0 sind ist der Boss besiegt
-- **`Tracking`**: Statt Tracking Box hat der boss einen Trigger. Wenn man mit diesem kollidiert, verfolgt der Boss einen unabhängig von Sichtweite
+- **`Tracking`**: Statt `Tracking_Box` hat der Boss einen Trigger. Wenn man mit diesem kollidiert, verfolgt der Boss einen unabhängig von Sichtweite
 ```gdscript
 var player
 
@@ -383,7 +383,7 @@ var non_primes = [1, 4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26,
 				 65, 66, 68, 69, 70, 72, 74, 75, 76, 77, 78, 80, 81, 82, 84, 85, 86, 87, 88, 90, 91, 92, 93, 
 				 94, 95, 96, 98, 99]
 ```
-Die Zahl-Szene über dem Geist ist eine eigen Szene, wegen der Spiegelung aller Komponenten beim drehen ist es kein Child des Geist. Es wird im Skript durch Random Number Generation entschieden, ob der Geist verwundbar werden soll. Daraufhin wird das `immortality`-Attribut des `health`-objekt des Geistes entweder auf true oder false gesetzt. Die Zahl wird bei `immortality = false` auf eine Primzahl gesetzt, die zufällig aus dem Primzahl-Array gewählt wird. Andersrum wird sie auf eine zufällige andere Zahl gesetzt aus dem 'non_primes' Array. Zuletzt wird eine bestimmte Zeit gewartet, bis sich die Methode wieder selbst aufruft.
+Die Zahl-Szene über dem Geist ist eine eigene Szene. Wegen der Spiegelung aller Komponenten beim drehen ist es kein Child des Geist. Es wird im Skript durch Random Number Generation entschieden, ob der Geist verwundbar werden soll. Daraufhin wird das `immortality`-Attribut des `health`-objekt des Geistes entweder auf true oder false gesetzt. Die Zahl wird bei `immortality = false` auf eine Primzahl gesetzt, die zufällig aus dem Primzahl-Array gewählt wird. Andernfalls wird sie auf eine zufällige andere Zahl gesetzt aus dem 'non_primes' Array. Zuletzt wird eine bestimmte Zeit gewartet, bis sich die Methode wieder selbst aufruft.
 ```gdcsript
 func generate_number() -> void:
 	if randi_range(1, 3) == 2:
