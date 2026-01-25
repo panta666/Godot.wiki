@@ -30,21 +30,32 @@ var coins = {"realworld": 0, "oop_level_one": [], "oop_level_two":[]}
 
 ---
 
-### Persistenzschicht (`SaveManager.gd`)
+# Speichern, Laden & Einstellungen
 
-Der `SaveManager` kümmert sich um die Low-Level-Datenoperationen und stellt sicher, dass der Fortschritt in `user://game_save.dat` gespeichert wird.
+Das Persistenz-System ist eine der kritischsten Komponenten für die User Experience (UX), da es den Fortschritt sichert und individuelle Anpassungen ermöglicht.
 
-#### Datenstruktur:
-Das `save_data`-Dictionary ist in drei Hauptkategorien unterteilt:
-1. **`game_progress`**: Szenenpfade, gesammelte Münzen, aktive Quests und freigeschaltete Türen.
-2. **`audio_settings`**: Lautstärkepegel und Stummschaltungsstatus für Master-, Musik- und SFX-Busse.
-3. **`player_stats`**: Boolean-Flags für freigeschaltete Fähigkeiten (Dash, Doppelsprung, etc.).
+## SaveManager (`src/core/save_manager.gd`)
 
-#### Hauptmerkmale:
-- **Datenvalidierung**: Die Funktion `validate_data()` vergleicht die geladene Speicherdatei rekursiv mit `default_values`. Wenn Schlüssel fehlen (aufgrund eines Updates), werden sie automatisch mit Standardwerten gefüllt, und Typkonflikte (wie Float zu Int) werden korrigiert.
-- **Audio-Anwendung**: `apply_audio_settings()` bildet Dictionary-Werte beim Start direkt auf die `AudioServer`-Busse ab.
-- **Automatisches Speichern**: Die meisten Setter (wie `set_quest_triggered` oder `unlock_door`) lösen automatisch einen `save_game()`-Aufruf aus, um Datenverlust zu minimieren.
+Der `SaveManager` fungiert als zentrale Schnittstelle für alle permanenten Daten. Er ist als Autoload (Singleton) implementiert, um von überall im Spiel erreichbar zu sein.
 
+### Datenstruktur
+Die Daten werden in einem Dictionary `save_data` gehalten. Besonders hervorzuheben ist die verschachtelte Struktur für den Spielstatus und die Inventarverwaltung von Münzen pro Level.
+
+```gdscript
+var save_data = {
+    "game_progress": {
+        "current_scene_path": "MainMenu",
+        "coins": {
+            "realworld": 0,
+            "oop_level_one": [], # Speichert IDs der gesammelten Münzen
+            "math_level_one": [],
+        },
+        "unlocked_levels": {0:1},
+        # ...
+    },
+    "audio_settings": { ... },
+    "player_stats": { ... }
+}
 ---
 
 ### Logikfluss-Beispiel: Kauf eines Upgrades
