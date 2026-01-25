@@ -126,4 +126,6 @@ func _ready() -> void:
 Dies stellt sicher, dass alle in der Hubwelt gekauften Upgrades sofort in der Traumwelt verfügbar sind.
 
 
+
+
 Autor: David Otten
