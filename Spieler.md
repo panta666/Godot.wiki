@@ -39,7 +39,7 @@ Während der Plattform-Level spielt man als Dreamworld Player. Diese Version des
 
 #### Fortgeschrittene Fähigkeiten:
 
-**Jump/ Doppelsprung**
+**Jump/ Double Jump**
 
 Mithilfe des `jump_count`, werden Sprünge in der Luft verfolgt und maximal zwei Sprünge zugelassen. Sollte man in der Luft sein, ohne einen vorherigen Sprung gemacht zu haben ist lediglich ein Luft-Sprung erlaubt. Sobald man wieder auf dem Boden ist wird der 'jump_count' zurückgesetzt. Eine 0.1s Coyote-Time, erlaubt das Springen kurz nach dem Verlassen einer Plattform und macht so das Spielgefühl angenehmer.
 
