@@ -97,6 +97,7 @@ sie an das Aussehen der HSD erinnern.
 <img width="128" height="128" alt="HSD_assets" src="https://github.com/user-attachments/assets/184df0a4-c5e9-46eb-8157-7ca8ec7400ac" />
 <img width="64" height="64" alt="traps_and_ducks" src="https://github.com/user-attachments/assets/fda9703c-ddee-461a-94d5-6b3dbd4dcfee" />
 
+Die Welt ist so aufgebaut, dass man fast alles erkunden muss. Die Gegner und Coins sind gleichmäßig über das gesamte Level verteilt. Es gibt dabei mehrere Routen die man nehmen kann, sodass man nicht denselben Weg zurück laufen muss, sollte man etwas vergessen haben.
 
 #### One-Way-Tiles
 Es gibt bestimmte Tiles, welche als One-Way markiert wurden. Dadurch kann man von unten durch diese hindurch auf sie springen. Da man sich aber gegebenenfalls von diesen Tiles fallen lassen möchte, wurde eine Funktionalität dafür im Skript des `player_dreamworld` eingebaut. Beim Betätigen der Taste zur Bewegung nach unten wird die Position des Spieler um 1 nach unten gesetzt. Dies reicht aus, damit der Spieler durch diese Tiles fallen kann.
