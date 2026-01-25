@@ -147,3 +147,5 @@ Wir verwenden das **Dialogic Addon** für alle textbasierten Interaktionen.
 | **Shop** | Öffnet die Shop-UI. |
 | **Tür** | Löst einen Szenenübergang mit einem Shader-Effekt aus. |
 | **Quest-Trigger** | Startet automatisch einen Dialog und weist eine Quest zu. |
+
+Autor: Dennis Strutmann
