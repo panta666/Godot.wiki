@@ -89,7 +89,7 @@ Aktiv in der Hubwelt, konzentriert auf Quests und Wirtschaft.
 * **Funktionsweise:** Der Pfeil berechnet den Vektor zwischen dem Spieler und dem aktuellen Ziel (z.B. nächster NPC oder Ausgang). Er rotiert um den Spieler herum und zeigt in Richtung des Ziels.
 * **Integration:** Wird über den `QuestManager` gesteuert, sobald ein neues Ziel aktiv ist.
 
-### 2. Tutorial & Interaction Hints (`key_visuals.tscn`)
+### 2. Tutorial & Interaction Hints (`blinking.gd`)
 
 Ein flexibles, wiederverwendbares System, um Objekte in der Welt hervorzuheben oder Input-Prompts anzuzeigen.
 
@@ -116,7 +116,9 @@ func _ready() -> void:
     var current_texture = load(possible_types[chosen_type])
     sprite_2d.texture = current_texture
 ```
+
 Author: Sebastian Rindfleisch
+
 ---
 
 ## Traumwelt-HUD
