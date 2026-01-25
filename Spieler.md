@@ -8,9 +8,11 @@ Das Spiel verfügt über zwei verschiedene Spielermodi, abhängig von der aktuel
 
 ### Realwelt-Spieler (`player_realworld.gd`)
 
-Dieser Spieler ist in der Hubwelt aktiv (Klassenzimmer, Flure, Zuhause). Der Fokus liegt auf Erkundung, Interaktion mit NPCs und Fortschritt.
+Der Realwelt-Spieler (`PlayerRealworld`) ist in der Realworld aktiv (z.B. Klassenzimmer, Flure, Zuhause).
+Hier liegt der Fokus auf Erkundung, Story, Interaktion mit NPCs, sowie Zugriff auf Shops / Menüsysteme.
 
 #### Kernmechaniken:
+Das Script erweitert `CharacterBody2D` und sorgt für:
 - **Bewegung**: Top-Down 4-Richtungs-Bewegung mit Schrittgeräuschen, die durch spezifische Animationsframes ausgelöst werden (`_on_animated_sprite_2d_frame_changed`).
 - **Interaktion**: Der Spieler kann sich NPCs zuwenden, auf Stühlen sitzen (`sit_on_chair`) und Shops öffnen (`open_shop`).
 - **Mobiltelefon**: Zugänglich über die ESC-Menülogik. Das Spieler-Skript verwaltet die spezifischen Animationen zum Hervorholen (`open_mobile`) und Wegstecken des Telefons (`close_mobile`).
@@ -28,6 +30,45 @@ func sit_on_chair(target_pos: Vector2) -> void:
 	velocity = Vector2.ZERO
 	animated_sprite_2d.play("sit")
 ```
+
+#### Bewegung und Animation (`_physics_process`):
+Der Spieler nutzt eine klassische Top-Down Bewegungslogik mit 4 Richtungen:
+```
+var input_vector := Vector2(
+	Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
+	Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
+).normalized()
+```
+**Idle Animation**
+Wenn keine Eingabe vorhanden ist (`Vector2.ZERO`), wird abhängig von `facing_direction` eine Idle-Animation abgespielt:
+- idle_up
+- idle_down
+- idle_side
+
+**Walk Animation**
+Wenn Bewegung aktiv ist, werden je nach Richtung Animationen gespielt:
+- walk_side (+ flip_h je nach links/rechts)
+- walk_up
+- walk_down
+
+**Interaktion: NPC ansehen:**
+NPCs können dieses Script nutzen, um den Player „zum NPC drehen“ zu lassen.
+```
+func _face_npc(npc_position: Vector2) -> void:
+	var dir = npc_position - global_position
+	if abs(dir.x) > abs(dir.y):
+		facing_direction = "side"
+		animated_sprite_2d.flip_h = dir.x < 0
+		animated_sprite_2d.play("idle_side")
+	else:
+		if dir.y > 0:
+			facing_direction = "down"
+			animated_sprite_2d.play("idle_down")
+		else:
+			facing_direction = "up"
+			animated_sprite_2d.play("idle_up")
+```
+
 
 ---
 
