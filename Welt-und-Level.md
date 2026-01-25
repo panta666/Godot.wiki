@@ -124,6 +124,10 @@ func fall():
 `JavaTrap`:
 Eine Java-Tasse verursacht bei Berührung Schaden. Dies wird durch eine simple Hitbox umgesetzt.
 
+#### Bossraum
+Am Ende der Level befindet sich der Bossraum. Dort befinden sich bewegende Plattformen, welche an ein Spiel erinnern sollen, das im Praktikum von
+OOP programmiert wird. Diese Platformen Funktionieren wie die restlichen One-Way-Tiles. Zudem besitzt der Bossraum einen anderen Hintergrund.
+
 Author: Jonas Holzem
 
 ---
