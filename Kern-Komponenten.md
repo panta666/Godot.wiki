@@ -62,4 +62,49 @@ func open_door():
 	$CollisionShape2D.queue_free()
 ```
 
+#### 3. Schlüssel (`key.gd` / `drop_manager.gd`)
+Schlüssel werden benötigt, um den Bossraum zu öffnen. Diese werden von den Gegnern des jeweiligen Levels beim Tod fallen gelassen.
+Verteilt werden die Schlüssel durch den `drop_manager`.
+Variablen:
+`keys`: Anzahl der gesammelten Schlüssel
+`key_scene: PackedScene`: Die Szene des Items, welches verteilt wird (Schlüssel).
+`key_count := 4`: Anzahl der verteilten Schlüssel
+`enemies: Array[Enemy] = []`: Liste aller sich im Level befindlichen Gegner
+`door`: Tür, welche durch die Schlüssel geöffnet wird
 
+Bei Betreten des Levels werden die Keys durch die Funktion `distribute_items()` verteilt.
+```gdscript
+func distribute_items():
+	enemies.clear()
+	for e in get_tree().get_nodes_in_group("enemy"):
+		if e is Enemy:
+			enemies.append(e)
+	enemies.shuffle()
+	
+	var count: int = min(key_count, enemies.size())
+
+	for i in range(count):
+		enemies[i].give_item(key_scene)
+```
+Die Funktion fügt alle Gegner dem Array hinzu und mischt dann diese. Danach werden die items an die ersten Gegner im Array verteilt.
+Um, die Menge der gesammelten Schlüssel zu erhöhen wird Die Funktion `add_key()` verwendet. Diese erhöht die `keys` Variable und sendet das Signal
+`key_collected` aus. Es wird ebenfalls geprüft ob genug Schlüssel vorhanden sind, um die Tür zu öffnen.
+```gdscript
+func add_key():
+	keys += 1
+	print(keys)
+	key_collected.emit(keys)
+	if keys >= key_count:
+		print("open")
+		door = get_parent().find_child("Boss_door")
+		door.open_door()
+```
+Die Schlüssel selber besitzen das Skript `key.gd`. Wenn der Spieler den Schlüssel berührt, wird der Schlüssel mit der Funktion `add_key()`
+eingesammelt.
+```gdscript
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		drop_manager = body.get_parent().find_child("Drop_Manager")
+		drop_manager.add_key()
+		queue_free()
+```
