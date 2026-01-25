@@ -37,6 +37,7 @@ Aktiv in den Plattform-Leveln, konzentriert auf Kampf und Überleben.
 - **`HealthWave`**: Ein Gesundheitsbalken im Flüssigkeitsstil, der die verbleibenden HP des Spielers visuell darstellt.
 - **`RangeAttackCharges`**: Zeigt die Anzahl der verfügbaren Feuerball-Ladungen und deren Aufladefortschritt an.
 - **`HudCoinDreamworld`**: Zeigt die *innerhalb des aktuellen Levels* gesammelten Münzen an.
+- **`HudKeyFragments`**: Zeigt die *innerhalb des aktuellen Levels* gesammelten Schlüssel an.
 
 ---
 
