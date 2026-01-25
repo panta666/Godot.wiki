@@ -104,6 +104,7 @@ func fall():
 `JavaTrap`:
 Eine Java-Tasse verursacht bei Berührung Schaden. Dies wird durch eine simple Hitbox umgesetzt.
 
+Author: Jonas Holzem
 ---
 
 ### MATH Level
