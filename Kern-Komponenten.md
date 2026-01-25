@@ -55,9 +55,11 @@ Sammelbare Gegenstände in der Traumwelt.
 Tür, welche den Eingang zum Bossraum versperrt. Es werden Schlüssel benötigt, um diese zu öffnen.
 `var is_open = false`speichert den Zustand der Tür.
 Durch die Funktion `open_door()` kann die Tür geöffnet werden. Dazu wird das Sprite ausgeblendet und die Kollision entfernt.
-`func open_door():
+```gdscript
+func open_door():
 	is_open = true
 	sprite_2d.visible = false
-	$CollisionShape2D.queue_free()`
+	$CollisionShape2D.queue_free()
+```
 
 
