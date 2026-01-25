@@ -124,3 +124,6 @@ func _ready() -> void:
 		activate_dash()
 ```
 Dies stellt sicher, dass alle in der Hubwelt gekauften Upgrades sofort in der Traumwelt verfügbar sind.
+
+
+Autor: David Otten
