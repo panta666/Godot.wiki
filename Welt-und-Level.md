@@ -128,7 +128,7 @@ Eine Java-Tasse verursacht bei Berührung Schaden. Dies wird durch eine simple H
 Am Ende der Level befindet sich der Bossraum. Dort befinden sich bewegende Plattformen, welche an ein Spiel erinnern sollen, das im Praktikum von
 OOP programmiert wird. Diese Platformen Funktionieren wie die restlichen One-Way-Tiles. Zudem besitzt der Bossraum einen anderen Hintergrund.
 
-Author: Jonas Holzem
+Autor: Jonas Holzem
 
 ---
 
@@ -222,3 +222,10 @@ func activate_correct_path(answers: Array, correct: int):
 ```
 
 Autor: Dennis Strutmann
+
+---
+
+#### Mathe Level 2
+Das zweite Level orientiert sich visuell an Level 1. Der Fokus wird hierbei auf Jump n run Elemente gelegt, welche für eine erhöhte Schwierigkeit sorgen sollen, ohne dabei unfair oder unmöglich auf den Spieler zu wirken.
+
+Autor: Jonas Holzem
