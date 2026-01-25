@@ -108,3 +108,5 @@ func _on_body_entered(body: Node2D) -> void:
 		drop_manager.add_key()
 		queue_free()
 ```
+
+Author: Jonas Holzem
