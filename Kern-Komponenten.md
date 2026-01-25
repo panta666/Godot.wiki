@@ -8,26 +8,17 @@ Um eine saubere und modulare Codebasis zu erhalten, verwenden wir wiederverwendb
 
 ### Gesundheits-Komponente (`health.gd`)
 
-Ein spezialisierter Node, der die HP für Spieler und Gegner verwaltet.
-- **Signale**: `health_changed`, `max_health_changed` und `health_depleted`.
-- **Funktionen**:
-    - **Unsterblichkeit (Immortality)**: Ein Boolean-Flag, um eine Gesundheitsreduzierung zu verhindern.
-    - **Temporäre Unsterblichkeit**: Eine Funktion, die Unverwundbarkeit für eine bestimmte Dauer gewährt (unter Verwendung eines internen `Timer`).
-    - **Clamping**: Stellt automatisch sicher, dass die Gesundheit zwischen `0` und `max_health` bleibt.
+Ein spezialisierter Node, der die HP für Spieler und Gegner verwaltet. Er hat Signale dafür wenn die Lebenspunkte sich verändern ('health_changed`) oder das Leben auf oder unter 0 sinkt (`health_depleted`). D
 
 ---
 
 ### Kampf-Komponenten
 
 #### 1. Hitbox (`hitbox.gd`)
-Eine `Area2D`, die die "Quelle" eines Angriffs darstellt.
-- **Schadenswert**: Speichert, wie viel Schaden verursacht werden soll.
-- **Gruppenerkennung**: Prüft normalerweise auf `HurtBox`-Bereiche in spezifischen Gruppen (z.B. "player" oder "enemy").
+Eine `Area2D`, die die "Quelle" eines Angriffs darstellt. Sie speichert wie viel Schaden der Angriff macht.
 
 #### 2. Hurtbox (`hurtbox.gd`)
-Eine `Area2D`, die den "Empfänger" eines Angriffs darstellt.
-- **Gesundheitsverbindung**: Verknüpft mit einer `Health`-Komponente.
-- **Schadensverarbeitung**: Wenn eine `Hitbox` eintritt, berechnet die `HurtBox` den Schaden und wendet ihn auf den verknüpften `Health`-Node an. Sie sendet auch ein `received_damage`-Signal mit der Position des Angreifers für Knockback-Berechnungen.
+Eine `Area2D`, die den "Empfänger" eines Angriffs darstellt. Diese hat eine Verbindung zum Health Node und wird genutzt um den eingehenden Schaden zu berechnen. Hier wird auch ein Signal ausgelöst, welches die Position des Angreifers sowie den Schaden beinhaltet. Außerdem beinhaltet sie die zugehörige Gruppe ("player oder "enemy") welche wichtig ist um das Knockback vom Player und der Gegner zu berechnen.
 
 ---
 
