@@ -1,4 +1,4 @@
-### Benutzeroberfläche und HUD
+# Benutzeroberfläche und HUD
 
 Das Spiel nutzt verschiedene UI-Ebenen, um dem Spieler Zustand, Gesundheit und Fortschritt mitzuteilen. Diese sind in allgemeine Menüs und welt-spezifische HUDs unterteilt.
 
@@ -6,7 +6,7 @@ Das Spiel nutzt verschiedene UI-Ebenen, um dem Spieler Zustand, Gesundheit und F
 
 [English Version](UI-and-HUD-EN)
 
-### Globale UI-Elemente
+## Globale UI-Elemente
 
 #### 1. Hauptmenü (`main_menu.gd`)
 Der Einstiegspunkt des Spiels. Es verwaltet:
@@ -22,16 +22,49 @@ Fast jederzeit zugänglich (außer während Zwischensequenzen oder beim Einkaufe
 
 ---
 
-### Realwelt-HUD
+## Realwelt-HUD
 
 Aktiv in der Hubwelt, konzentriert auf Quests und Wirtschaft.
 - **`HudCoin`**: Zeigt die insgesamt für Einkäufe verfügbaren "Realwelt"-Münzen an.
 - **`QuestHUD`**: Zeigt das aktuelle Quest-Ziel an.
 - **`QuestArrow`**: Eine Führung in der Welt, die zum nächsten Ziel zeigt.
 
+### 1. The Hint Arrow (Quest Direction)
+
+* **Szene:** `src/shared/ui/quest_arrow.tscn`
+* **Funktionsweise:** Der Pfeil berechnet den Vektor zwischen dem Spieler und dem aktuellen Ziel (z.B. nächster NPC oder Ausgang). Er rotiert um den Spieler herum und zeigt in Richtung des Ziels.
+* **Integration:** Wird über den `QuestManager` gesteuert, sobald ein neues Ziel aktiv ist.
+
+### 2. Tutorial & Interaction Hints (`key_visuals.tscn`)
+
+Ein flexibles, wiederverwendbares System, um Objekte in der Welt hervorzuheben oder Input-Prompts anzuzeigen.
+
+* **Funktionsweise:**
+    Eine Node2D-Szene, die als Kind-Objekt zu jedem beliebigen Node (z.B. NPCs, Türen, interactables) hinzugefügt werden kann.
+* **Visualisierung:**
+    Nutzt ein `Sprite2D` mit Shader-Material, um Aufmerksamkeit zu erregen (Blinken).
+    * **Modi:** Kann zwischen verschiedenen Icons umgeschaltet werden (per `@export_enum` im Editor):
+        * `Kreis`: Für generelle Points of Interest.
+        * `Pfeil`: Um auf spezifische Richtungen oder Objekte zu deuten.
+* **Settings-Integration:**
+    Das System respektiert die globale Einstellung für Tutorials. Wenn der Spieler in den Optionen "Tutorials" deaktiviert, blenden sich alle diese Hinweise automatisch aus.
+
+**Code-Beispiel (Global Signal Connection):**
+```gdscript
+func _ready() -> void:
+    # Initialer Status basierend auf Global Settings
+    enable_tutorial(GlobalScript.tutorial_on)
+    
+    # Lauscht auf Änderungen in den Settings (Runtime-Update)
+    GlobalScript.tutorial_toggled.connect(set_blinking_on)
+    
+    # Lädt die im Editor gewählte Textur (Kreis oder Pfeil)
+    var current_texture = load(possible_types[chosen_type])
+    sprite_2d.texture = current_texture
+```
 ---
 
-### Traumwelt-HUD
+## Traumwelt-HUD
 
 Aktiv in den Plattform-Leveln, konzentriert auf Kampf und Überleben.
 - **`HealthWave`**: Ein Gesundheitsbalken im Flüssigkeitsstil, der die verbleibenden HP des Spielers visuell darstellt.
