@@ -90,6 +90,12 @@ mithilfe von `delta`, um unabhängig von der verwendeten Framerate zu sein.
 
 Die verwendeten Tiles haben eine größe von 16x16 Pixel und wurden großteils per Hand erstellt. Dazu wurde die Software Aseprite verwendet. Optisch sollen
 sie an das Aussehen der HSD erinnern.
+<img width="128" height="128" alt="first_test" src="https://github.com/user-attachments/assets/590ef48d-1ca0-491a-ac9b-5694a359277a" />
+<img width="128" height="128" alt="background_HSDbuilding" src="https://github.com/user-attachments/assets/39d34db8-cb9a-4eb2-b0c0-e1b7b9e29eae" />
+<img width="192" height="96" alt="BG_defaultWalls" src="https://github.com/user-attachments/assets/6f0c2746-eb41-4c9e-bf3f-f64e64721529" />
+<img width="128" height="128" alt="HSD_assets" src="https://github.com/user-attachments/assets/184df0a4-c5e9-46eb-8157-7ca8ec7400ac" />
+<img width="64" height="64" alt="traps_and_ducks" src="https://github.com/user-attachments/assets/fda9703c-ddee-461a-94d5-6b3dbd4dcfee" />
+
 
 #### One-Way-Tiles
 Es gibt bestimmte Tiles, welche als One-Way markiert wurden. Dadurch kann man von unten durch diese hindurch auf sie springen. Da man sich aber gegebenenfalls von diesen Tiles fallen lassen möchte, wurde eine Funktionalität dafür im Skript des `player_dreamworld` eingebaut. Beim Betätigen der Taste zur Bewegung nach unten wird die Position des Spieler um 1 nach unten gesetzt. Dies reicht aus, damit der Spieler durch diese Tiles fallen kann.
