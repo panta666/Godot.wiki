@@ -50,3 +50,54 @@ var player_positions := {
 }
 ```
 Wenn eine Szene geladen wird, bewegt das `Global`-Skript den Spieler automatisch zu den Koordinaten, die diesem Szenennamen zugeordnet sind.
+
+### OOP Level
+Die Level für OOP wurden mit TileMapLayern erstellt. Es gibt drei Grundlegende Layer:
+- `TileMapLayer`: Dekorationsobjekte
+- `Collisions`: Alle Tiles mit denen man kollidieren kann, also der Hauptbestandteil der Spielwelt
+- `Background`: Der Hintergrund des Levels
+
+Zudem gibt es nach eine Layer `Ladder` für Leitern. Die Logik hierfür findet sich im `Player_Dreamworld`. Bei Kollision mit einer Leiter
+wird die Variable `on_ladder = true` gesetzt.
+```gdscript
+if on_ladder:
+		if Input.is_action_pressed("move_down"):
+			velocity.y = SPEED*delta*40
+		elif Input.is_action_pressed("move_up"):
+			velocity.y = -SPEED*delta*40
+		else:
+			velocity.y = 0
+```
+
+Im zweiten Level existiert die Layer `Water`. Diese Layer ist für Tiles, welche toxisches Wasser enthalten und somit dem Spieler Schaden zufügen.
+Hier wird ebenfalls auf Kollision geprüft und dem Spieler, solange er sich in diesen Tiles befindet, kontinuierlich Schaden zugefügt.
+Wenn die Variable `in_water = true` ist wird die Funktion `water_damage` aufgerufen. Diese fügt in regelmäßigen Zeitabständen dem Spieler Schaden zu.
+```gdscript
+func water_damage(delta: float) -> void:
+	water_damage_timer += delta * 1.5
+
+	if water_damage_timer >= WATER_DAMAGE_TICK:
+		water_damage_timer = 0.0
+		health.health -= 5
+		hit_flash_animation.play("hit_flash")
+```
+Es wird ein Timer hochgezählt bis er einen bestimmten Wert erreicht. Dann wird der Timer zurückgesetzt und dem Spieler Schaden zugefügt. Der timer zählt
+mithilfe von `delta`, um unabhängig von der verwendeten Framerate zu sein.
+
+Die verwendeten Tiles haben eine größe von 16x16 Pixel und wurden großteils per Hand erstellt. Dazu wurde die Software Aseprite verwendet. Optisch sollen
+sie an das Aussehen der HSD erinnern.
+
+#### Fallen
+In OOP Level 1 gibt es zwei Arten von Fallen.
+`ErrorTrap`:
+Ein Bildschirm an der Decke lässt eine Fehlermeldung nach unten fallen, wenn sich ein Spieler in der nähe aufhält. Eine Area2D erkennt einen Spieler
+in der Nähe. Das daraus resultierende Signal führt dazu, dass die Fehlermeldung sichbar wird und durch die Funktion `fall()` der Fehler herabstürzt.
+Der Fehler besitzt eine Hitbox, um Schaden zuzufügen.
+```gdscript
+func fall():
+	current_speed = speed
+	await get_tree().create_timer(5).timeout
+	queue_free()
+```
+`JavaTrap`:
+Eine Java-Tasse verursacht bei Berührung Schaden. Dies wird durch eine simple Hitbox umgesetzt.
