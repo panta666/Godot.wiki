@@ -433,5 +433,5 @@ Besondere Merkmale:
 - **`Verletzbarkeit`**: Der Matheboss ist unverletzbar. Wenn er eine bestimmte Anzahl an Attacken durchgeführt hat, gibt es ein kurzes Zeitfenster, in dem man den Boss angreifen kann und er wehrlos ist
 
 ---
-
+Author: Sebastian Wendland
 
