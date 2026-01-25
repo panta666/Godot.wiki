@@ -98,6 +98,8 @@ func _input(event: InputEvent):
 	if(event.is_action_pressed("move_down") && is_on_floor()):
 		position.y += 1
 ```
+<img width="231" height="118" alt="onewaytiles" src="https://github.com/user-attachments/assets/df826c84-a90d-495d-9006-5e78cdf266e4" />
+
 
 #### Fallen
 In OOP Level 1 gibt es zwei Arten von Fallen.
