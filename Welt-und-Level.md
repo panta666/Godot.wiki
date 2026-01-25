@@ -53,6 +53,8 @@ var player_positions := {
 ```
 Wenn eine Szene geladen wird, bewegt das `Global`-Skript den Spieler automatisch zu den Koordinaten, die diesem Szenennamen zugeordnet sind.
 
+---
+
 ### OOP Level
 Die Level für OOP wurden mit TileMapLayern erstellt. Es gibt drei Grundlegende Layer:
 - `TileMapLayer`: Dekorationsobjekte
@@ -105,6 +107,7 @@ func fall():
 Eine Java-Tasse verursacht bei Berührung Schaden. Dies wird durch eine simple Hitbox umgesetzt.
 
 Author: Jonas Holzem
+
 ---
 
 ### MATH Level
