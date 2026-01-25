@@ -44,6 +44,8 @@ Handhabt Übergänge zwischen verschiedenen Räumen oder Welten.
 - **Shader-Übergang**: Verwendet einen Circle-Mask-Shader (`door_transition.gdshader`), um beim Eintreten auszublenden (Iris-Out).
 - **Sperrlogik**: Kann standardmäßig gesperrt sein und erfordert, dass eine bestimmte `door_id` im `SaveManager` auf `true` gesetzt ist.
 
+---
+
 ### Interaktionskomponenten der Traumwelt
 
 #### 1. Münzen (`coin.gd`)
