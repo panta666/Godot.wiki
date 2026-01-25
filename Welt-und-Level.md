@@ -91,6 +91,14 @@ mithilfe von `delta`, um unabhängig von der verwendeten Framerate zu sein.
 Die verwendeten Tiles haben eine größe von 16x16 Pixel und wurden großteils per Hand erstellt. Dazu wurde die Software Aseprite verwendet. Optisch sollen
 sie an das Aussehen der HSD erinnern.
 
+#### One-Way-Tiles
+Es gibt bestimmte Tiles, welche als One-Way markiert wurden. Dadurch kann man von unten durch diese hindurch auf sie springen. Da man sich aber gegebenenfalls von diesen Tiles fallen lassen möchte, wurde eine Funktionalität dafür im Skript des `player_dreamworld` eingebaut. Beim Betätigen der Taste zur Bewegung nach unten wird die Position des Spieler um 1 nach unten gesetzt. Dies reicht aus, damit der Spieler durch diese Tiles fallen kann.
+```gdscript
+func _input(event: InputEvent):
+	if(event.is_action_pressed("move_down") && is_on_floor()):
+		position.y += 1
+```
+
 #### Fallen
 In OOP Level 1 gibt es zwei Arten von Fallen.
 `ErrorTrap`:
