@@ -9,9 +9,11 @@ Das Spiel ist in zwei Hauptebenen unterteilt: die **Realwelt** und die **Traumwe
 ### Die Realwelt (Hubwelt)
 
 Die Realwelt ist eine Top-Down-Umgebung, in der sich die Geschichte entfaltet. Sie dient als Hub des Spiels für Erkundung, NPC-Interaktion und Fortschritt.
-- **Klassenzimmer**: Hauptknotenpunkte für Dialoge und den Eintritt in die Traumwelt.
-- **Flure**: Übergangszonen, die Räume verbinden.
-- **Zuhause**: Der persönliche Bereich des Spielers und Start der Reise.
+- **Klassenzimmer**(`realworld_classroom_one.tscn & realworld_classroom_two.tscn`): Hauptknotenpunkte für Dialoge und Eintrittspunkte in die Plattformer-Level (Traumwelten).
+- **Flure**(`realworld_hall.tscn`): Übergangszonen, die die Räume verbinden.
+- **Zuhause**(`realworld_home.tscn`): Der persönliche Bereich des Spielers und Start der Reise.
+
+
 
 ---
 
@@ -101,3 +103,96 @@ func fall():
 ```
 `JavaTrap`:
 Eine Java-Tasse verursacht bei Berührung Schaden. Dies wird durch eine simple Hitbox umgesetzt.
+
+---
+
+### MATH Level
+Ähnlich wie in OOP Level wurden die Level mit `TileMapLayer` erstellt. Der Hintergrund der Szene wird über ein sich wiederholendes `ParallaxBackground` mit vier `ParallaxLayer` versehen um eine gewisse Tiefe zu erzeugen.
+
+Der Parallax-Effekt ist eine Technik, mit der eine 2D-Spielwelt mehr Tiefe bekommt.
+Dabei bewegen sich Hintergrund-Ebenen langsamer als Vordergrund-Ebenen, wenn sich die Kamera / der Spieler bewegt.
+
+Neben der `TileMapLayer`-Node gibt es noch weitere:
+- `Path1, Path2, Path3`: Diese setzen unterschiedliche Wege während des Spiels frei
+- `Enemy_Defeat_Gate & Enemy_Boss_Gate:` Sind TileMapLayer welche den Weg durch Collision für den Spieler versperren und erst bei bestimmten Handlungen deaktiviert werden
+
+#### Fallen:
+Im Math Level kann der Spieler herunterfallen und Schaden nehmen. Er wird dann auf eine gesetzte Position zurückteleportiert.
+```
+func _on_fall_damage_body_entered(body: Node2D) -> void:
+	(...)
+	body.call_deferred("set_global_position", Vector2(650, 560))
+```
+
+Das ganze wird durch einer `Area2D` getriggert und beim Kontakt ein on_body_entered ausgelöst welches den Spieler zurückteleportiert und Schaden zuweist.
+
+Ebenfalls befindet sich in Math Level One ein „Fallenbereich“, bei dem der Spieler eine Matheaufgabe lösen muss, um den richtigen Weg zu finden.
+Der Spieler sieht eine Frage und drei Antwortmöglichkeiten. Jede Antwort entspricht einer Öffnung („Loch“), in die man springen kann.
+```
+var tasks = [
+	{"question": "What is 43 + 17 - 8?", "solution": 52},
+	{"question": "What is 12 + 9?", "solution": 21},
+	{"question": "What is 30 - 6 + 4?", "solution": 28}
+]
+```
+<img width="950" height="510" alt="image" src="https://github.com/user-attachments/assets/ceaef4e2-6411-4575-8865-505e563b2a81" />
+
+- **Richtige Antwort:** Spieler landet auf dem richtigen Pfad und darf weiterlaufen
+- **Falsche Antwort:** Spieler wird zurück teleportiert und erhält Schaden
+
+#### Aufbau:
+Das Script erwartet folgende Elemente in der Szene:
+- `math_question`: Label für die aktuelle Frage
+- `answer1–3`: Labels für die Antwortmöglichkeiten
+- `Area2D_Answer1–3`: Trigger, die den Spieler beim Hineinspringen erkennen
+- `Path1–3`: Pfade/Plattformen, von denen nur der richtige aktiv ist
+- `teleport_target`: Marker2D Position zum Zurücksetzen
+
+#### Frage + Antwort generieren:
+
+```
+func setup_question():
+	var task = tasks.pick_random()
+	question_label.text = task.question
+
+	var answers = generate_answers(task.solution)
+
+	for i in range(3):
+		answer_labels[i].text = str(answers[i])
+
+	activate_correct_path(answers, task.solution)
+```
+
+Zusätzlich zur richtigen Antwort werden auch zwei falsche Antworten erstellt:
+```
+func generate_answers(correct: int) -> Array:
+	var answers = [correct]
+
+	while answers.size() < 3:
+		var fake = correct + randi_range(-10, 10)
+		if fake != correct and fake not in answers:
+			answers.append(fake)
+
+	answers.shuffle()
+	return answers
+```
+
+Nur eine Öffnung soll korrekt sein. Deshalb wird:
+- der richtige Path sichtbar & kollidierbar gemacht
+- bei falschen Antworten bleibt die jeweilige Area aktiv (Strafe)
+
+```
+func activate_correct_path(answers: Array, correct: int):
+	for i in range(3):
+		var is_correct = answers[i] == correct
+
+		# Path
+		paths[i].visible = is_correct
+		paths[i].collision_enabled = is_correct
+
+		# Answer-Area
+		answer_areas[i].monitoring = not is_correct
+		answer_areas[i].monitorable = not is_correct
+```
+
+Autor: Dennis Strutmann
