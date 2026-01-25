@@ -32,6 +32,11 @@ Der `OptionsContainer` verwaltet die Lautstärke-Mischung des Spiels. Er fungier
 
 **Bus-System**: Steuert separat **Master**, **Music** und **SFX**.
 
+**UI-Elemente**:
+* **Slider (`HSlider`)**: Ermöglichen eine stufenlose Anpassung der Lautstärke für jeden Kanal (Master, Music, SFX).
+
+* **Mute-Checkboxen (`CheckBox`)**: Jeder Kanal verfügt über eine dedizierte Checkbox, um ihn sofort stummzuschalten, ohne den Slider-Wert zu verlieren.
+
 **Immediate Feedback**: Änderungen an Slidern (`value_changed`) werden direkt auf den `AudioServer` angewendet, damit der Spieler sofort hört, wie laut es ist.
 
 **Smart Saving (Performance)**: Um Schreibzugriffe auf die Festplatte zu minimieren, wird der neue Wert erst im SaveManager gespeichert, wenn der Spieler den Slider loslässt (drag_ended), statt bei jedem Frame der Bewegung.
