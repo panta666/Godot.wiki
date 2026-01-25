@@ -37,14 +37,27 @@ Viele Entitäten (Spieler, Gegner) verwenden eine `FlashAnimation` (`AnimationPl
 
 ---
 
-### Interaktionskomponenten der Welt
+### Interaktionskomponenten der Realwelt
 
 #### 1. Tür (`door.gd`)
 Handhabt Übergänge zwischen verschiedenen Räumen oder Welten.
 - **Shader-Übergang**: Verwendet einen Circle-Mask-Shader (`door_transition.gdshader`), um beim Eintreten auszublenden (Iris-Out).
 - **Sperrlogik**: Kann standardmäßig gesperrt sein und erfordert, dass eine bestimmte `door_id` im `SaveManager` auf `true` gesetzt ist.
 
-#### 2. Münzen (`coin.gd`)
+### Interaktionskomponenten der Traumwelt
+
+#### 1. Münzen (`coin.gd`)
 Sammelbare Gegenstände in der Traumwelt.
 - **Eindeutige Identifizierung**: Jede Münze hat einen eindeutigen Namen.
 - **Persistenz**: Vor dem Spawnen prüft eine Münze `SaveManager.coin_is_collected()`, um sicherzustellen, dass sie nicht erneut erscheint, wenn sie bereits gesammelt wurde.
+
+#### 2. Tür zum Bossraum (`boss_door.gd`)
+Tür, welche den Eingang zum Bossraum versperrt. Es werden Schlüssel benötigt, um diese zu öffnen.
+`var is_open = false`speichert den Zustand der Tür.
+Durch die Funktion `open_door()` kann die Tür geöffnet werden. Dazu wird das Sprite ausgeblendet und die Kollision entfernt.
+`func open_door():
+	is_open = true
+	sprite_2d.visible = false
+	$CollisionShape2D.queue_free()`
+
+
