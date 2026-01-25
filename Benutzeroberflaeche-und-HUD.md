@@ -157,4 +157,4 @@ func update_keys(value: int):
 	keys = value
 	key_label.text = "Keys: " + str(value) + "/4"
 ```
-Author: Jonas Holzem
+Autor: Jonas Holzem
