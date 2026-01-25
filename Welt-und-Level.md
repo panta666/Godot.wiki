@@ -90,6 +90,7 @@ mithilfe von `delta`, um unabhängig von der verwendeten Framerate zu sein.
 
 Die verwendeten Tiles haben eine größe von 16x16 Pixel und wurden großteils per Hand erstellt. Dazu wurde die Software Aseprite verwendet. Optisch sollen
 sie an das Aussehen der HSD erinnern.
+
 <img width="128" height="128" alt="first_test" src="https://github.com/user-attachments/assets/590ef48d-1ca0-491a-ac9b-5694a359277a" />
 <img width="128" height="128" alt="background_HSDbuilding" src="https://github.com/user-attachments/assets/39d34db8-cb9a-4eb2-b0c0-e1b7b9e29eae" />
 <img width="192" height="96" alt="BG_defaultWalls" src="https://github.com/user-attachments/assets/6f0c2746-eb41-4c9e-bf3f-f64e64721529" />
