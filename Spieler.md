@@ -60,6 +60,7 @@ Indem man "V" gedrückt hält kann man sich heilen. Dabei wird darf der Spieler 
 <p align="center">
 <img width="199" height="212" alt="image" src="https://github.com/user-attachments/assets/eccff092-2116-4d12-996e-9d6ca70392c6" />
 </p>
+
 Da es zu stark wäre sich dauerhaft heilen zu können wurden die erlaubten Heilungen limitiert. Um diese Limitierung auch anzeigen zu können wird ein 'TextureButton' mit einer 'TextureProgressBar' und einem 'Label' genutzt, welche anzeigt wie viele Aufladungen man hat und wie weit die nächsten Aufladung entfernt ist.
 
 <p align="center">
