@@ -20,6 +20,9 @@ Wenn ein Traumwelt-Level abgeschlossen ist, werden seine Münzen dem Realwelt-Ge
 Quests sind als `Resource`-Dateien in `quests/` definiert. Sie verfolgen den Fortschritt durch Szenenübergänge und Interaktionen.
 - `QuestData`: Basis-Ressource für alle Quests.
 - Das Auslösen einer Quest speichert deren ID im `SaveManager`.
+<img width="275" height="215" alt="image" src="https://github.com/user-attachments/assets/d663050c-ed31-4606-bae7-cad9edd9548e" />
+<img width="193" height="120" alt="image" src="https://github.com/user-attachments/assets/132782ff-b034-4ac4-a037-fe6d8262f069" />
+
 
 #### Persistenz (`SaveManager`)
 Der `SaveManager` stellt sicher, dass der Spielfortschritt über Sitzungen hinweg erhalten bleibt.
