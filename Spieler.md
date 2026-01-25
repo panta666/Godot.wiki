@@ -69,7 +69,7 @@ func _face_npc(npc_position: Vector2) -> void:
 			animated_sprite_2d.play("idle_up")
 ```
 
-
+Autor: Dennis Strutmann
 ---
 
 ### Traumwelt-Spieler (`player_dreamworld.gd`)
