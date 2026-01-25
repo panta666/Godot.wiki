@@ -55,7 +55,7 @@ var save_data = {
     },
     "audio_settings": { ... },
     "player_stats": { ... }
-}
+}'''
 ---
 
 ### Logikfluss-Beispiel: Kauf eines Upgrades
