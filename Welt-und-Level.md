@@ -57,7 +57,7 @@ Die Level für OOP wurden mit TileMapLayern erstellt. Es gibt drei Grundlegende 
 - `Collisions`: Alle Tiles mit denen man kollidieren kann, also der Hauptbestandteil der Spielwelt
 - `Background`: Der Hintergrund des Levels
 
-Zudem gibt es nach eine Layer `Ladder` für Leitern. Die Logik hierfür findet sich im `Player_Dreamworld`. Bei Kollision mit einer Leiter
+Zudem gibt es noch eine Layer `Ladder` für Leitern. Die Logik hierfür findet sich im `Player_Dreamworld`. Bei Kollision mit einer Leiter
 wird die Variable `on_ladder = true` gesetzt.
 ```gdscript
 if on_ladder:
