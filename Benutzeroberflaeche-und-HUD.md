@@ -146,3 +146,15 @@ Buttons und Slider sind oft so konfiguriert, dass sie Soundeffekte über den `Mu
 
 #### Animationen
 Wir nutzen den `AnimationPlayer`-Node intensiv für UI-Übergänge (z.B. Einblenden des Shops, Erscheinen des Death Screens). Dies ermöglicht polierte, nicht-instantanierte Übergänge, die sich wie Teil der Spielewelt anfühlen.
+
+---
+
+#### HudKeyFragments
+Dieses HUD-element besitzt die Besonderheit, dass es erst sichtbar wird, wenn der Dialog an der Bosstür ausgelöst wird. Über das Signal
+`key_collected` wird die Funktion `update_keys` aufgerufen, welche die Anzahl der Keys verändert.
+```gdscript
+func update_keys(value: int):
+	keys = value
+	key_label.text = "Keys: " + str(value) + "/4"
+```
+Author: Jonas Holzem
