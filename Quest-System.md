@@ -35,6 +35,7 @@ Quests sind als `QuestData`-Ressourcen definiert (befinden sich in `quests/`). D
 - **`description`**: Eine kurze Zusammenfassung des Ziels.
 - **`target_scene`**: Der Name der Szene, in der sich das Ziel befindet.
 - **`target_node_path`**: Der spezifische Node in der Zielszene, den der Spieler erreichen muss.
+- ** `dialog_signal`**: Ein Signal damit der `Quest_Manager` weiß, dass die Quest über ein Dialog gestartet wird.
 
 ---
 
@@ -142,5 +143,57 @@ Ein dynamischer 2D-Pfeil, der in Richtung des Quest-Ziels zeigt.
 7. Spieler erreicht Ziel (`Distanz < min_distance`)
 8. QuestArrow führt `_complete_quest()` aus
 9. Quest wird gelöscht (`QuestManager.clear_quest()`)
+
+---
+
+#### Wie füge ich eine Quest ins System hinzu?
+1. Im Ordner res://resources/quests/ eine neue QuestData Ressource erstellen:
+<img width="269" height="216" alt="image" src="https://github.com/user-attachments/assets/7567513d-8504-4fe9-9eb0-dc932980283c" />
+
+2. Anschließend füllt man die QuestData mit relevanten Informationen zur Quest:
+- **`id`**: Eindeutiger Identifikator für die Quest.
+- **`title`**: Der Anzeigename der Quest, der im HUD angezeigt wird.
+- **`description`**: Eine kurze Zusammenfassung des Ziels.
+- **`target_scene`**: Der Name der Szene, in der sich das Ziel befindet.
+- **`target_node_path`**: Der spezifische Node in der Zielszene, den der Spieler erreichen muss.
+- ** `dialog_signal`**: Ein Signal damit der `Quest_Manager` weiß, dass die Quest über ein Dialog gestartet wird.
+
+Durch **`target_scene`** und **`target_node_path`** weiß der **`Quest_Arrow`** wo die Quest beendet werden kann. 
+
+3. In der **`func _apply_scene_effects_for_completed_quest(quest: QuestData) -> void:`** wird dann der Inhalt und Szenenänderungen verändert   
+**Beispiel Code-Snippet der Quest 6:**  
+```
+"6":
+			#Shop freischalten in Realworld
+			SaveManager.unlock_shop()
+			SaveManager.save_game()
+			
+			var prof_node = get_tree().current_scene.get_node_or_null("BlinkingProf")
+			if prof_node:
+				prof_node.visible = false
+				SaveManager.add_scene_effect(scene_name, "BlinkingProf", "visible", false)
+				
+			var shop_node = get_tree().current_scene.get_node_or_null("BlinkingShop")
+			if shop_node:
+				shop_node.visible = true
+				SaveManager.add_scene_effect(scene_name, "BlinkingShop", "visible", true)
+				
+			# NPC2 Timeline ändern
+			var npc2_node = get_tree().current_scene.get_node_or_null("NPC2")
+			if npc2_node and npc2_node.npc_data:
+				npc2_node.npc_data.dialog_timeline_path = "res://src/features/dialogue/dahm_timeline_four.dtl"
+				SaveManager.add_scene_effect(get_tree().current_scene.name, "NPC2", "dialog_timeline_path", npc2_node.npc_data.dialog_timeline_path)
+		
+			# NPC2 aktualisieren, falls Methode vorhanden
+			if npc2_node.has_method("apply_npc_data"):
+				npc2_node.apply_npc_data()
+```  
+In diesem Code-Snippet wird nachdem die Quest 6 getriggert wird, der Shop freigeschaltet und persistent gespeichert sodass es `unlocked` bleibt nach einem Neustart.  
+Zudem werden die `Blinking.tscn` vom Professor entfernt und auf dem Shop angezeigt damit der Spieler sieht, wo es als nächstes hin geht.  
+Zuletzt wird vom NPC (Professor Dahm) der Dialog geändert, sodass ein neuer Dialog entsteht beim erneuten ansprechen.  
+
+4. Wenn man die Quests nicht über Area2D, sondern über Dialog triggert, muss man in der **`QuestData`** das ** `dialog_signal`** nutzen und diesen String in den Dialog als Ereignis hinzufügen:
+<img width="128" height="92" alt="image" src="https://github.com/user-attachments/assets/e6656210-630f-4f43-8738-a77a071934c3" />
+
 
 Autor: Dennis Strutmann
