@@ -7,6 +7,7 @@ Dieses Wiki enthält Dokumentationen für Entwickler und Mitwirkende, um die Str
 ### Navigation
 
 - **[[Home]]** - Überblick über das Projekt.
+- **[[Assets-und-Lizenzen]]** - Quellenverzeichnis
 - **[[Installation-und-Einrichtung]]** - Erste Schritte.
 - **[[Spielmechaniken]]** - Kernsysteme wie Bewegung, Münzen und Speichern.
 - **[[Spieler]]** - Detaillierte Infos zu Realwelt- und Traumwelt-Spielern.
